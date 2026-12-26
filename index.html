@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعلم مع الشيمي — الضمائر (نموذج تجريبي)</title>
+<meta name="claude:search" content="درس تفاعلي في النحو العربي عن الضمائر (المتصل والمنفصل والمستتر) بأنشطة متنوعة: اكتشاف القاعدة، لمس الكلمات في النص، فرز بالسحب، اختيار من متعدد، توصيل، الكلمة الدخيلة، تحدٍّ سريع، مع نقاط ونجوم وشجرة تتفتح. يشبه Kahoot وWordwall بواجهة عربية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0B5563;--gold:#C9A227;--bg:light-dark(#f4f9fa,#0f1c20);--card:light-dark(#fff,#16282d);--ink:light-dark(#12303a,#e6f2f5);--mute:light-dark(#5b7480,#9fb6bf);--soft:light-dark(#e3f1f3,#1b3a41);--line:light-dark(#cfe2e6,#2a4a52);--ok:light-dark(#1f8a5b,#5fd39b);--okbg:light-dark(#e3f5ec,#173628);--bad:light-dark(#c2412d,#ff8a76);--badbg:light-dark(#fdece8,#3b1f1b);--sun:light-dark(#fff3cf,#3a3217);--ar:"Noto Naskh Arabic",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,sans-serif;line-height:1.8;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ar{font-family:var(--ar);font-size:1.25em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;border-bottom:4px solid var(--gold)}
+.top .in{max-width:860px;margin:0 auto;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.top b{font-size:1.05rem}
+.pill{background:rgba(255,255,255,.16);border-radius:20px;padding:2px 12px;font-size:.9rem;white-space:nowrap}
+.dots{max-width:860px;margin:8px auto 0;padding:0 14px;display:flex;gap:6px;flex-wrap:wrap}
+.dot{flex:1 1 0;height:9px;border-radius:6px;background:var(--line);min-width:18px;border:0;padding:0}
+.dot.done{background:var(--gold)}.dot.cur{background:var(--teal);outline:2px solid var(--gold)}
+main{max-width:860px;margin:0 auto;padding:12px 14px 90px}
+h1,h2,h3{margin:.3em 0;font-weight:700}
+h2{font-size:1.35rem;color:var(--teal)}
+@media (prefers-color-scheme:dark){h2{color:#7fd0dc}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.owl{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.owl .face{flex:0 0 52px;height:52px;border-radius:50%;background:var(--sun);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px}
+.owl .say{background:var(--sun);border:1px solid var(--gold);border-radius:14px;padding:8px 14px;flex:1}
+.owl.kid .face{background:var(--soft);border-color:var(--teal)}.owl.kid .say{background:var(--soft);border-color:var(--teal)}
+.idea{border:2px solid var(--gold);background:var(--sun);border-radius:16px;padding:12px 16px;margin:12px 0}
+.idea h3{margin:0;color:var(--teal)}
+.video{margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--mute);font-size:.9rem}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ex span{background:var(--soft);border-radius:12px;padding:2px 12px}
+.blank{border:0;border-bottom:3px dashed var(--gold);background:var(--sun);border-radius:8px;padding:0 10px;min-width:70px;font-weight:700}
+.blank.on{border-bottom-style:solid;background:var(--okbg);color:var(--ok)}
+.btn{border:0;border-radius:14px;padding:9px 20px;background:var(--teal);color:#fff;font-weight:600}
+.btn.gold{background:var(--gold);color:#2b2100}.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+@media (prefers-color-scheme:dark){.btn.ghost{color:#7fd0dc;border-color:#7fd0dc}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;display:flex;justify-content:center;gap:10px;z-index:5}
+.rulecard{display:grid;gap:8px}
+.rulecard div{display:flex;gap:10px;align-items:baseline;border-radius:12px;padding:6px 12px;background:var(--soft)}
+.rulecard div>b{flex:0 0 108px;color:var(--teal)}
+@media (prefers-color-scheme:dark){.rulecard div>b{color:#7fd0dc}}
+.rulecard .warn{background:var(--badbg)}.rulecard .warn>b{color:var(--bad)}
+</style>
+<header class="top"><div class="in"><b>تعلم مع الشيمي · الضمائر</b><span><span class="pill" id="pts">★ ٠ نقطة</span> <span class="pill" id="streak">🔥 ٠</span></span></div><div class="dots" id="dots"></div></header>
+<main id="main"></main>
+<div class="nav"><button class="btn ghost" id="prev">السابق</button><button class="btn" id="next">التالي</button></div>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 16px;font-family:var(--ar);font-size:1.3rem;touch-action:manipulation}
+.chip.sel{border-color:var(--gold);background:var(--sun);transform:scale(1.06)}
+.chip.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.chip.no{border-color:var(--bad);background:var(--badbg);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bin{border:3px dashed var(--teal);border-radius:16px;padding:8px;min-height:96px;background:var(--soft);text-align:center}
+.bin.over{background:var(--sun);border-color:var(--gold)}
+.bin h4{margin:0 0 6px;color:var(--teal)}
+@media (prefers-color-scheme:dark){.bin h4{color:#7fd0dc}}
+.bin .chips{justify-content:center}
+.q{font-size:1.15rem;margin:6px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-family:var(--ar);font-size:1.25rem}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--badbg);border-color:var(--bad);animation:shake .35s}
+.txt{font-family:var(--ar);font-size:1.5rem;line-height:2.4;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.w{display:inline-block;padding:0 6px;margin:0 1px;border-radius:9px;border:2px solid transparent;background:none;font:inherit;line-height:1.7}
+.w:hover{background:var(--soft)}
+.w.pick{background:var(--sun);border-color:var(--gold)}
+.w.ok{background:var(--okbg);border-color:var(--ok)}.w.no{background:var(--badbg);border-color:var(--bad)}.w.miss{border-color:var(--gold);border-style:dashed}
+.tin{font-family:var(--ar);font-size:1.4rem;border:2px solid var(--line);border-radius:12px;padding:4px 12px;width:130px;background:var(--card);color:var(--ink);text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.timer{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.big button{font-size:1.5rem;padding:16px;border-radius:16px;border:3px solid var(--line);background:var(--card)}
+.big .t{border-color:var(--ok)}.big .f{border-color:var(--bad)}
+.msg{margin:8px 0;padding:8px 14px;border-radius:12px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.no{background:var(--badbg);color:var(--bad)}
+.stars{font-size:2rem;letter-spacing:6px;color:var(--gold)}
+.tree{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
+.node{border-radius:16px;padding:6px 16px;background:var(--soft);border:3px solid var(--line);text-align:center;font-weight:600;opacity:.55}
+.node.lit{opacity:1;background:var(--sun);border-color:var(--gold)}
+.node.root{background:var(--teal);color:#fff;opacity:1}
+.branches{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.branch{display:flex;flex-direction:column;align-items:center;gap:6px}
+.leaf{font-family:var(--ar);background:var(--okbg);border:2px solid var(--ok);border-radius:12px;padding:0 10px;font-size:1.05rem}
+.leaf.gold{background:var(--sun);border-color:var(--gold)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mapbox{border:3px solid var(--teal);border-radius:16px;padding:10px;background:var(--card)}
+.mapbox h4{margin:0 0 6px;color:var(--teal)}
+
+.lane{position:relative;height:46px;border-radius:23px;background:var(--soft);margin:8px 0;overflow:hidden;border:2px solid var(--line)}
+.lane i{position:absolute;top:2px;font-size:30px;font-style:normal;transition:right .5s;right:0}
+.lane::after{content:"🏁";position:absolute;left:8px;top:6px;font-size:24px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}
+.bx{font-size:2.4rem;border:3px solid var(--gold);background:var(--sun);border-radius:18px;padding:14px}
+.bx.open{opacity:.5;border-color:var(--line);background:var(--soft)}
+.grid{display:inline-grid;gap:4px;direction:rtl;margin:8px 0}
+.cell{width:42px;height:42px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-family:var(--ar);font-size:1.4rem;padding:0;text-align:center;color:var(--ink)}
+.cell.s{background:var(--sun);border-color:var(--gold)}.cell.f{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.team{display:inline-block;margin:0 6px;padding:2px 14px;border-radius:14px;background:var(--soft);font-weight:700}
+.team.turn{background:var(--sun);outline:3px solid var(--gold)}
+.cw{display:inline-grid;gap:4px;direction:rtl}
+.cw input{width:46px;height:46px;text-align:center;font-family:var(--ar);font-size:1.5rem;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.cw .x{width:46px;height:46px;background:transparent}
+</style>
+<script>
+/* ===== نموذج تجريبي: درس الضمائر (الوحدة ٢ - الدرس ٤) =====
+   كل بيانات الدرس في الكائن LESSON ليسهل تحويل دروس أخرى بالطريقة نفسها. */
+const VIDEO = {};  // مثال لاحقًا: VIDEO.p1 = "https://www.youtube-nocookie.com/embed/XXXX"
+const LESSON = {
+ intro:{kid:'خالدٌ يحبُّ القراءةَ. خالدٌ يقرأُ كلَّ يومٍ. خالدٌ يشتري الكتبَ. ما أثقلَ تكرارَ «خالد»!',owl:'نستبدل به «هو»: خالدٌ يحبُّ القراءةَ، وهو يقرأُ كلَّ يومٍ. هذا هو الضمير: اسم يحلُّ محلَّ اسمٍ ظاهرٍ ليمنع تكراره.'},
+ parts:[
+ {id:'p1',title:'الضمير المنفصل: المتكلم',ex:['أنا أحبُّ القراءةَ.','نحنُ نلعبُ معًا.'],ask:'مَن يتحدّث عن نفسه في كل جملة؟',
+  concl:'ضمير المتكلم: ضمير أتحدّث به عن {نفسي}، وهو «أنا» أو «{نحنُ}».',
+  idea:'ضمير أتحدّث به عن نفسي: «أنا» وحدي، و«نحنُ» معي غيري.',
+  uses:[['أنا','للمتكلم وحده: أنا طالبٌ.'],['نحنُ','للمتكلم ومعه غيره: نحنُ نتعاونُ.'],['لاحظ','الفعل بعد «أنا» يبدأ بهمزة (أكتبُ)، وبعد «نحنُ» بنون (نكتبُ).']],
+  warn:'«نحنُ» تُستعمل ولو كنّا اثنين.',
+  pre:{t:'gap',q:'اسحب الضمير المناسب إلى الفراغ (أو المسه ثم المس الفراغ):',bank:['أنا','نحنُ'],items:[['........ أحبُّ القراءةَ. (أتحدّث عن نفسي)','أنا'],['........ نتعاونُ في العملِ. (أنا وأصحابي)','نحنُ'],['........ طالبةٌ مجتهدةٌ. (تتحدث سلمى عن نفسها)','أنا']]},
+  tap:{q:'المس كل ضمائر المتكلم المنفصلة في النص (ستة).',min:6,text:'‹أنا› سلمى. ‹أنا› أحبُّ القراءةَ، ‹وأنا› أقرأُ كلَّ ليلةٍ. ‹وأنا› وسالمٌ نحبُّ القصصَ، ‹فنحنُ› نقرأُ معًا، ‹ونحنُ› نتبادلُ الكتبَ.'}},
+ {id:'p2',title:'الضمير المنفصل: المخاطَب',ex:['أنتَ مجتهدٌ.','أنتِ مجتهدةٌ.','أنتم مجتهدونَ.'],ask:'مَن الذي أكلّمه في كل جملة؟',
+  concl:'ضمير المخاطَب: ضمير أكلّم به شخصًا {حاضرًا} أمامي، وهو «أنتَ» للمذكر، و«أنتِ» للمؤنث، و«{أنتم}» للجماعة.',
+  idea:'ضمير أكلّم به شخصًا حاضرًا أمامي: أنتَ، أنتِ، أنتم.',
+  uses:[['أنتَ','لولد واحد: أنتَ نشيطٌ.'],['أنتِ','لبنت واحدة: أنتِ نشيطةٌ.'],['أنتم','لجماعة ذكور: أنتم نشيطونَ.'],['لاحظ','الفعل بعدها يبدأ بتاء: تكتبُ، تكتبينَ، تكتبونَ.']],
+  warn:'لا تخلط بين «أنتَ» للمذكر و«أنتِ» للمؤنث.',
+  pre:{t:'order',q:'رتّب الكلمات لتكوّن جملة مفيدة: المس الكلمات بالترتيب.',items:[['يا','سلمى','أنتِ','مجتهدةٌ'],['أنتم','جميعًا','أملُ','المدرسةِ'],['هل','أنتِ','جاهزةٌ','يا','سلمى']]},
+  tap:{q:'المس كل ضمائر المخاطَب المنفصلة (خمسة).',min:5,text:'قالتِ المعلمةُ: يا سلمى، ‹أنتِ› مجتهدةٌ. ويا سالمُ، ‹أنتَ› نشيطٌ. و‹أنتم› جميعًا أملُ المدرسةِ، ف‹أنتم› متعاونونَ. هل ‹أنتِ› جاهزةٌ يا سلمى؟'}},
+ {id:'p3',title:'الضمير المنفصل: الغائب',ex:['هو يلعبُ.','هي تلعبُ.','هم يلعبونَ.'],ask:'مَن الذي نتحدّث عنه وليس معنا؟',
+  concl:'ضمير الغائب: ضمير أتحدّث به عن شخص {غائب} ولا أكلّمه، وهو «هو» للمذكر، و«هي» للمؤنث، و«{هم}» للجماعة.',
+  idea:'ضمير أتحدّث به عن شخص ليس معي ولا أكلّمه: هو، هي، هم.',
+  uses:[['هو','لولد غائب: هو يلعبُ.'],['هي','لبنت غائبة: هي تلعبُ.'],['هم','لجماعة غائبة: هم يلعبونَ.'],['لاحظ','الفعل بعد «هو» يبدأ بياء (يكتبُ)، وبعد «هي» بتاء (تكتبُ).']],
+  warn:'«هم» للجماعة الغائبة؛ فإن كانوا أمامك فهم «أنتم».',
+  pre:{t:'choose',q:'اختر الضمير المناسب للغائب:',items:[['«ذهبتْ سلمى إلى السوقِ، و........ تحبُّ الفاكهةَ.»',['هو','هي','هم'],1,'سلمى بنت غائبة.'],['«الطلابُ في الصفِّ، و........ يكتبونَ.»',['هو','هي','هم'],2,'الطلاب جماعة غائبة.'],['«خالدٌ سعيدٌ، و........ ناجحٌ.»',['هي','هو','هم'],1,'خالدٌ ولدٌ غائب.']]},
+  tap:{q:'المس كل ضمائر الغائب المنفصلة (خمسة).',min:5,text:'ذهبَ خالدٌ إلى السوقِ. ‹هو› يحبُّ الفاكهةَ، و‹هي› رخيصةٌ هناك. وجدَ التجارَ كرماءَ، ف‹هم› يبيعونَ بسعرٍ قليلٍ. واشترتْ أختُهُ تفاحًا، و‹هي› تحبُّ التفاحَ. ثم عادَ خالدٌ، و‹هو› سعيدٌ.'}},
+ {id:'p4',title:'الضمير المتصل',ex:['كتبتُ رسالتي إلى صديقي.','كتابُكَ عندي.','لهُ حقٌّ.'],ask:'لماذا لا نستطيع أن نقف على «تُ» و«ي» و«كَ» وحدها؟',
+  concl:'الضمير المتصل: ضمير لا يُكتب {وحده}، بل يتصل بـ{فعل} أو اسم أو حرف قبله.',
+  idea:'ضمير يتصل بكلمة قبله ولا يقف وحده: كتبتُ، كتابي، لهُ.',
+  uses:[['بعد الفعل','كتبتُ • كتبنا • كتبتَ • كتبوا.'],['بعد الاسم','كتابي • كتابُنا • كتابُكَ • كتابُهُ • كتابُهم.'],['بعد الحرف','لي • لنا • لكَ • لهُ • لهم.']],
+  warn:'تاء «كتبتُ» ضمير فاعل (أنا)، أما تاء «كتبتْ» الساكنة فعلامة تأنيث وليست ضميرًا.',
+  pre:{t:'type',q:'اكتب الضمير المتصل (بلا تشكيل):',items:[['الضمير في «كتابي»','ي','ياء المتكلم.'],['الضمير في «كتابُنا»','نا','للمتكلم ومعه غيره.'],['الضمير في «لكَ»','ك','كاف المخاطَب.']]},
+  tap:{q:'المس كل كلمة فيها ضمير متصل (اثنتا عشرة كلمة).',min:12,text:'‹كتبتُ› ‹رسالتي› إلى ‹صديقي›، ‹وأعطيتُها› ‹أخي› ‹ليرسلَها›. ‹وقلتُ› ‹لهُ›: ‹كتابُكَ› ‹عندي›، ‹وسأعيدُهُ› ‹إليكَ› غدًا.'}},
+ {id:'p5',title:'الضمير المستتر',ex:['سالمٌ يكتبُ.','اكتبْ يا سالمُ.'],ask:'مَن يكتب في «يكتبُ»؟ ومَن يكتب في «اكتبْ»؟',
+  concl:'الضمير المستتر: ضمير لا {يظهر} في الكلام، لكنه موجود في المعنى، ونقدّره: (هو) في «يكتبُ»، و(أنتَ) في «اكتبْ».',
+  idea:'ضمير لا يظهر في اللفظ لكنه مفهوم من المعنى، ويكون غالبًا فاعلًا.',
+  uses:[['يكتبُ','فاعله مستتر تقديره: هو.'],['تقرأُ','فاعله مستتر تقديره: هي.'],['اكتبْ','فاعله مستتر تقديره: أنتَ.'],['أحبُّ','فاعله مستتر تقديره: أنا.']],
+  warn:'إن ظهر الفاعل (يكتبُ سالمٌ) فلا يكون مستترًا.',
+  choose:{q:'قدّر الضمير المستتر:',items:[
+   ['«سالمٌ يكتبُ الدرسَ»: فاعل «يكتبُ»',['هو','هي','أنتَ'],0,'من الذي يكتب؟ سالمٌ: ولدٌ غائب.'],
+   ['«وسلمى تقرأُ القصةَ»: فاعل «تقرأُ»',['هو','هي','أنا'],1,'سلمى بنت غائبة.'],
+   ['«اكتبْ يا سالمُ»: فاعل «اكتبْ»',['أنتَ','هو','نحنُ'],0,'الأمر موجّه إلى مخاطَب.'],
+   ['«وأنا أحبُّ العلمَ»: فاعل «أحبُّ»',['هو','أنا','أنتَ'],1,'الفعل يبدأ بهمزة: المتكلم وحده.'],
+   ['«ونحنُ نجتهدُ»: فاعل «نجتهدُ»',['هم','أنا','نحنُ'],2,'الفعل يبدأ بنون: المتكلم ومعه غيره.']]}}
+ ],
+ sort1:{q:'اسحب كل ضمير إلى خانته (أو المسه ثم المس الخانة): متكلم أم مخاطَب أم غائب؟',bins:['متكلم','مخاطَب','غائب'],items:[['أنا',0],['هو',2],['أنتِ',1],['نحنُ',0],['هم',2],['أنتم',1],['هي',2],['أنتَ',1]]},
+ sort2:{q:'متصل أم منفصل أم مستتر؟',bins:['متصل','منفصل','مستتر'],items:[['أنا',1],['كتبتُ (التاء)',0],['«يكتبُ» (فاعله هو)',2],['كتابُهُ (الهاء)',0],['أنتَ',1],['اكتبْ (فاعله أنتَ)',2]]},
+ odd:[[['أنا','نحنُ','هو'],2,'«هو» للغائب، أما أنا ونحنُ فللمتكلم.'],[['أنتَ','أنتِ','هي','أنتم'],2,'«هي» للغائبة، والباقي للمخاطَب.'],[['هو','هم','أنتِ','هي'],2,'«أنتِ» للمخاطَبة، والباقي للغائب.'],[['هو','أنتم','كتبتُ (التاء)','نحنُ'],2,'تاء «كتبتُ» ضمير متصل، والباقي منفصل.']],
+ pairs:[['أنا','المتكلم وحده'],['نحنُ','المتكلم ومعه غيره'],['أنتِ','مخاطَبة واحدة'],['أنتم','جماعة مخاطَبين'],['هي','غائبة'],['هم','جماعة غائبين']],
+ fill:[['«سلمى تقرأُ.» ← ........ تقرأُ.','هي','ضمير الغائبة.'],['«الطلابُ يلعبونَ.» ← ........ يلعبونَ.','هم','جماعة غائبة.'],['«أخي وأنا نلعبُ.» ← ........ نلعبُ.','نحنُ','أنا ومعي أخي.']],
+ suffix:[['الضمير المتصل في «كتابي»','ي','ياء المتكلم.'],['الضمير المتصل في «كتابُنا»','نا','للمتكلم ومعه غيره.'],['الضمير المتصل في «لكَ»','ك','كاف المخاطَب.'],['الضمير المتصل في «ضربوا»','وا','واو الجماعة.']],
+ tf:[['أنا ضمير غائب.',false],['«هي» ضمير للغائبة.',true],['الياء في «كتابي» ضمير متصل.',true],['«اكتبْ»: فاعله مستتر تقديره أنتَ.',true],['«أنتَ» تُستعمل للمؤنثة.',false],['«نحنُ» للمتكلم ومعه غيره.',true],['الضمير المستتر يظهر في الكتابة.',false],['«هم» للجماعة الغائبة.',true]],
+ final:{text:'في صباحِ الجمعةِ قالتْ سلمى لأخيها: «‹أنا› أحبُّ الحديقةَ، و‹أنتَ› تحبُّها أيضًا. هيّا نذهبْ». قالَ سالمٌ: «‹أنا› جاهزٌ، لكنَّ أمَّنا طلبتْ أن نساعدَها أولًا». فقالتْ سلمى: «‹نحنُ› نساعدُها ثم نلعبُ». ذهبَ سالمٌ إلى أمِّهِ وقالَ لها: «‹أنتِ› أحسنُ أمٍّ، و‹نحنُ› سنساعدُكِ». ابتسمتِ الأمُّ وقالتْ: «أصدقاؤكم ينتظرونَكم في الحديقةِ، فاذهبوا إليهم».',
+  q:'المس كل الضمائر المنفصلة في القصة (ستة).',min:6,
+  mcq:['من المقصود بـ«ها» في «نساعدَها»؟',['الأم','سلمى','الحديقة'],0,'«أمَّنا طلبتْ أن نساعدَها»: نساعد مَن؟']}
+};
+</script>
+<script>
+/* ===== المحرّك ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const E=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}c.flat().forEach(x=>e.append(x&&x.nodeType?x:document.createTextNode(x??'')));return e};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const norm=s=>s.replace(/[\u064B-\u0652\u0640\s«»،.؟:ـ-]/g,'').replace(/[أإآ]/g,'ا');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='shemy_pron_v1';
+let S={pts:0,streak:0,best:0,cur:0,stars:{},mist:[],done:{}};
+try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&t.done)S=Object.assign(S,t,{streak:0})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const hud=()=>{$('#pts').textContent='★ '+AR(S.pts)+' نقطة';$('#streak').textContent='🔥 '+AR(S.streak)};
+const good=(first)=>{S.pts+=first?10:5;if(first){S.streak++;S.best=Math.max(S.best,S.streak)}hud();save()};
+const bad=(q,opts,ans)=>{S.streak=0;if(opts)S.mist.push({q,opts,ans});hud();save()};
+const owl=(who,text,kid)=>E('div',{class:'owl'+(kid?' kid':'')},E('div',{class:'face'},kid?'🧒':'🦉'),E('div',{class:'say'},E('b',{},who+': '),text));
+
+/* ---- أنشطة ---- */
+function actTap(q,text,min,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},q));const tg=[];
+ const t=E('div',{class:'txt'});
+ text.split(/\s+/).forEach((w,i)=>{const isT=w.includes('‹');const clean=w.replace(/[‹›]/g,'');const b=E('button',{class:'w',type:'button'},clean);b.dataset.t=isT?1:0;b.onclick=()=>{if(chk.disabled)return;b.classList.toggle('pick')};t.append(b,' ')});
+ const info=E('div',{class:'msg',hidden:''});
+ const chk=E('button',{class:'btn gold',type:'button',onclick:()=>{
+   const ws=[...t.querySelectorAll('.w')];let ok=0,no=0,miss=0;
+   ws.forEach(b=>{const p=b.classList.contains('pick'),T=b.dataset.t==='1';b.classList.remove('pick');
+     if(p&&T){b.classList.add('ok');ok++}else if(p){b.classList.add('no');no++}else if(T){b.classList.add('miss');miss++}});
+   chk.disabled=true;info.hidden=false;info.className='msg '+(no||miss?'no':'ok');
+   info.textContent=(no||miss)?`وجدتَ ${AR(ok)} من ${AR(ok+miss)}. الأخضر صحيح، والأحمر ليس مطلوبًا، والمتقطّع فاتك.`:`ممتاز! وجدتَ الجميع.`;
+   for(let i=0;i<ok;i++)good(!no&&!miss);if(no||miss)bad(null);
+   fin({score:Math.max(0,ok-no),max:ok+miss})}},'تحقّق');
+ box.append(t,E('div',{class:'row'},chk),info);return box}
+function actSort(cfg,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},cfg.q));let left=cfg.items.length,right=0,first=0;
+ const pool=E('div',{class:'chips'});const bins=E('div',{class:'bins'});let sel=null;
+ const info=E('div',{class:'msg',hidden:''});
+ const place=(chip,bi)=>{const it=chip._it;
+   if(it[1]===bi){chip.classList.remove('sel','no');chip.classList.add('ok');chip.draggable=false;binEls[bi].querySelector('.chips').append(chip);const f=!chip._miss;if(f)first++;good(f);right++;sel=null;
+     if(right===cfg.items.length){info.hidden=false;info.className='msg ok';info.textContent=`أتممتَ الفرز! أصبتَ من أول مرة في ${AR(first)} من ${AR(right)}.`;fin({score:first,max:right})}}
+   else{chip.classList.add('no');setTimeout(()=>chip.classList.remove('no'),400);if(!chip._miss){chip._miss=1;bad('«'+it[0]+'»: إلى أي قسم ينتمي؟',cfg.bins,it[1])}info.hidden=false;info.className='msg no';info.textContent='جرّب خانة أخرى. فكّر في معنى الضمير.'}};
+ const binEls=cfg.bins.map((n,i)=>{const b=E('div',{class:'bin',role:'button',tabindex:'0'},E('h4',{},n),E('div',{class:'chips'}));
+   b.onclick=()=>{if(sel)place(sel,i)};
+   b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');
+   b.ondrop=e=>{e.preventDefault();b.classList.remove('over');if(window._drag)place(window._drag,i)};bins.append(b);return b});
+ shuffle(cfg.items).forEach(it=>{const c=E('button',{class:'chip',type:'button',draggable:'true'},it[0]);c._it=it;
+   c.onclick=()=>{if(c.classList.contains('ok'))return;pool.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c};
+   c.ondragstart=()=>{window._drag=c};pool.append(c)});
+ box.append(pool,bins,info);return box}
+function actChoose(items,fin,title){
+ const box=E('div',{class:'card'});if(title)box.append(E('div',{class:'q'},title));
+ let i=0,first=0;const area=E('div'),info=E('div',{class:'msg',hidden:''});
+ const show=()=>{area.innerHTML='';info.hidden=true;const [q,opts,ans,hint]=items[i];let tried=false;
+   area.append(E('div',{class:'q'},E('b',{},AR(i+1)+'/'+AR(items.length)+' '),q));
+   const g=E('div',{class:'opts'});opts.forEach((o,k)=>{const b=E('button',{class:'opt',type:'button',onclick:()=>{
+     if(b.classList.contains('ok'))return;
+     if(k===ans){b.classList.add('ok');good(!tried);if(!tried)first++;info.hidden=false;info.className='msg ok';info.textContent='صحيح!';g.querySelectorAll('button').forEach(x=>x.disabled=true);
+       setTimeout(()=>{i++;if(i<items.length)show();else{area.innerHTML='';info.hidden=false;info.className='msg ok';info.textContent=`انتهى القسم: أصبتَ من أول مرة في ${AR(first)} من ${AR(items.length)}.`;fin({score:first,max:items.length})}},900)}
+     else{b.classList.add('no');if(!tried){tried=true;bad(q,opts,ans)}info.hidden=false;info.className='msg no';info.textContent='تلميح البومة: '+(hint||'أعد التفكير.')}}},o);g.append(b)});area.append(g)};
+ show();box.append(area,info);return box}
+function actType(items,fin,title){
+ const box=E('div',{class:'card'});if(title)box.append(E('div',{class:'q'},title));let first=0,done=0;
+ items.forEach(([q,a,hint])=>{let tries=0;const inp=E('input',{class:'tin',type:'text',autocomplete:'off','aria-label':'الإجابة'});const m=E('span',{class:'msg',hidden:''});
+  const b=E('button',{class:'btn',type:'button',onclick:()=>{if(inp.disabled)return;tries++;
+   if(norm(inp.value)===norm(a)){inp.disabled=true;b.disabled=true;inp.style.borderColor='var(--ok)';m.hidden=false;m.className='msg ok';m.textContent='صحيح';good(tries===1);if(tries===1)first++;done++;if(done===items.length)fin({score:first,max:items.length})}
+   else{m.hidden=false;m.className='msg no';if(tries===1){bad(null)}m.textContent=tries<2?'ليس بعد. تلميح: '+hint:'الإجابة: '+a;if(tries>=2){inp.value=a;inp.disabled=true;b.disabled=true;done++;if(done===items.length)fin({score:first,max:items.length})}}}},'تحقّق');
+  box.append(E('div',{class:'row'},E('span',{class:'q'},q),inp,b,m))});return box}
+function actOdd(items,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},'ابحث عن الكلمة الدخيلة في كل مجموعة:'));let first=0,done=0;
+ items.forEach(([w,ans,why],gi)=>{let tried=false,fin2=false;const g=E('div',{class:'chips'});const m=E('div',{class:'msg',hidden:''});
+  w.forEach((x,k)=>g.append(E('button',{class:'chip',type:'button',onclick:function(){if(fin2)return;
+    if(k===ans){this.classList.add('ok');fin2=true;good(!tried);if(!tried)first++;m.hidden=false;m.className='msg ok';m.textContent=why;done++;if(done===items.length)fin({score:first,max:items.length})}
+    else{this.classList.add('no');if(!tried){tried=true;bad(null)}m.hidden=false;m.className='msg no';m.textContent='ليست هذه. فكّر في القسم الذي تنتمي إليه كل كلمة.'}}},x)));
+  box.append(g,m)});return box}
+function actMatch(pairs,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},'صِل كل ضمير بمعناه: المس ضميرًا ثم المس معناه.'));let selR=null,n=0,first=0,mist=new Set();
+ const R=E('div'),Lc=E('div');const info=E('div',{class:'msg',hidden:''});
+ pairs.forEach((p,i)=>{const r=E('button',{class:'chip',type:'button',style:'display:block;margin:0 0 8px;width:100%'},p[0]);r._i=i;r.onclick=()=>{if(r.classList.contains('ok'))return;R.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');selR=r};R.append(r)});
+ shuffle(pairs.map((p,i)=>[p[1],i])).forEach(([t,i])=>{const l=E('button',{class:'chip',type:'button',style:'display:block;margin:0 0 8px;width:100%;font-size:1.1rem'},t);l.onclick=()=>{if(!selR||l.classList.contains('ok'))return;
+   if(selR._i===i){selR.classList.remove('sel');selR.classList.add('ok');l.classList.add('ok');const f=!mist.has(i);good(f);if(f)first++;selR=null;n++;if(n===pairs.length){info.hidden=false;info.className='msg ok';info.textContent='أحسنت! وصلتَ كل الأزواج.';fin({score:first,max:n})}}
+   else{l.classList.add('no');setTimeout(()=>l.classList.remove('no'),400);if(!mist.has(selR._i)){mist.add(selR._i);bad(null)}}};Lc.append(l)});
+ box.append(E('div',{class:'match'},R,Lc),info);return box}
+function actTF(items,fin){
+ const box=E('div',{class:'card'});let i=0,score=0,timed=false,tm=null;
+ const mode=E('div',{class:'row'},E('b',{},'الوضع: '),E('button',{class:'btn ghost',type:'button',onclick:function(){timed=!timed;this.textContent=timed?'⏱ بوقت (١٠ ثوانٍ)':'🎯 وضع الدقة (بلا وقت)';}},'🎯 وضع الدقة (بلا وقت)'));
+ const area=E('div'),info=E('div',{class:'msg',hidden:''});
+ const next=()=>{clearInterval(tm);area.innerHTML='';info.hidden=true;if(i>=items.length){area.append(E('div',{class:'msg ok'},`النتيجة: ${AR(score)} من ${AR(items.length)}.`));fin({score,max:items.length});return}
+  const [s,v]=items[i];let answered=false;const bar=E('div',{class:'timer'},E('i'));const answer=(val)=>{if(answered)return;answered=true;clearInterval(tm);
+   const ok=val===v;if(ok){score++;good(true)}else bad(s,['صح','خطأ'],v?0:1);info.hidden=false;info.className='msg '+(ok?'ok':'no');info.textContent=ok?'صحيح!':(val===null?'انتهى الوقت. الصواب: '+(v?'صح':'خطأ'):'خطأ. الصواب: '+(v?'صح':'خطأ'));setTimeout(()=>{i++;next()},1100)};
+  area.append(E('div',{class:'q'},E('b',{},AR(i+1)+'/'+AR(items.length)+' '),s));if(timed)area.append(bar);
+  area.append(E('div',{class:'big'},E('button',{class:'t',type:'button',onclick:()=>answer(true)},'✔ صح'),E('button',{class:'f',type:'button',onclick:()=>answer(false)},'✘ خطأ')));
+  if(timed){let t=0;tm=setInterval(()=>{t+=100;bar.firstChild.style.width=(100-t/100)+'%';if(t>=10000)answer(null)},100)}};
+ box.append(mode,E('div',{class:'row'},E('button',{class:'btn gold',type:'button',onclick:function(){this.parentNode.remove();mode.remove();next()}},'ابدأ التحدّي')),area,info);return box}
+
+
+function actGap(cfg,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},cfg.q));let sel=null,done=0,first=0;
+ const bank=E('div',{class:'chips'});const info=E('div',{class:'msg',hidden:''});
+ const fill=(blank,it)=>{if(!sel)return;const w=sel.textContent;
+   if(norm(w)===norm(it[1])){blank.textContent=w;blank.classList.add('on');blank.disabled=true;good(!blank._m);if(!blank._m)first++;sel.classList.remove('sel');sel=null;done++;
+     if(done===cfg.items.length){info.hidden=false;info.className='msg ok';info.textContent='أتممتَ الجمل!';fin({score:first,max:done})}}
+   else{blank._m=1;bad(it[0],cfg.bank,cfg.bank.indexOf(it[1]));info.hidden=false;info.className='msg no';info.textContent='ليس هذا الضمير. اقرأ ما بين القوسين مرة أخرى.'}};
+ cfg.bank.forEach(w=>{const c=E('button',{class:'chip',type:'button'},w);c.onclick=()=>{bank.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c};bank.append(c)});
+ box.append(bank);
+ cfg.items.forEach(it=>{const parts=it[0].split('........');const b=E('button',{class:'blank',type:'button'},'؟؟؟');b.onclick=()=>fill(b,it);box.append(E('div',{class:'q ar'},parts[0],b,parts[1]||''))});
+ box.append(info);return box}
+function actOrder(cfg,fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},cfg.q));let k=0,first=0,done=0;
+ cfg.items.forEach(words=>{let got=[],miss=false;const line=E('div',{class:'txt',style:'min-height:60px;margin:6px 0'});const pool=E('div',{class:'chips'});const m=E('div',{class:'msg',hidden:''});
+  shuffle(words.map((w,i)=>[w,i])).forEach(([w,i])=>{const c=E('button',{class:'chip',type:'button'},w);c.onclick=()=>{if(c.disabled)return;
+    if(i===got.length){c.disabled=true;c.classList.add('ok');got.push(w);line.append(w+' ');if(got.length===words.length){good(!miss);if(!miss)first++;m.hidden=false;m.className='msg ok';m.textContent='جملة صحيحة!';done++;if(done===cfg.items.length)fin({score:first,max:done})}}
+    else{c.classList.add('no');setTimeout(()=>c.classList.remove('no'),400);if(!miss){miss=true;bad(null)}m.hidden=false;m.className='msg no';m.textContent='ليست هذه الكلمة التالية. فكّر كيف تبدأ الجملة.'}};pool.append(c)});
+  box.append(line,pool,m)});return box}
+function actFlip(cards){
+ const g=E('div',{class:'mapgrid'});cards.forEach(([f,b])=>{const c=E('button',{class:'mapbox',type:'button',style:'text-align:center;min-height:80px'},E('div',{class:'ar'},f));let on=false;c.onclick=()=>{on=!on;c.firstChild.textContent=on?b:f;c.style.background=on?'var(--sun)':''};g.append(c)});return g}
+
+
+/* ---- ألعاب إضافية ---- */
+const pool=()=>[...L.sort1.items.map(([w,a])=>['«'+w+'»: أي قسم من الضمائر؟',L.sort1.bins,a,'فكّر في معنى الضمير.']),...L.sort2.items.map(([w,a])=>['«'+w+'»: ما نوعه؟',L.sort2.bins,a,'اسأل: هل يقف وحده؟']),...L.parts[4].choose.items];
+function askQ(it,cb,retry){const [q,opts,ans,hint]=it;let tried=false;const box=E('div');const info=E('div',{class:'msg',hidden:''});
+ box.append(E('div',{class:'q'},q));const g=E('div',{class:'opts'});
+ opts.forEach((o,k)=>{const b=E('button',{class:'opt',type:'button',onclick:()=>{
+  if(k===ans){b.classList.add('ok');g.querySelectorAll('button').forEach(x=>x.disabled=true);good(!tried);setTimeout(()=>cb(true,!tried),600)}
+  else{b.classList.add('no');if(!tried){tried=true;bad(q,opts,ans)}info.hidden=false;info.className='msg no';info.textContent='تلميح البومة: '+(hint||'أعد التفكير.');
+   if(!retry){g.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>cb(false,false),900)}}}},o);g.append(b)});
+ box.append(g,info);return box}
+function actRace(fin){
+ const N=8,Q=shuffle(pool()).slice(0,N);let me=0,bot=0,i=0,over=false;
+ const box=E('div',{class:'card'},E('div',{class:'q'},'سباق: أجب إجابات صحيحة لتتقدّم 🦉 قبل أن تصل السلحفاة 🐢 إلى خط النهاية (٨ أسئلة).'));
+ const l1=E('div',{class:'lane'},E('i',{},'🦉')),l2=E('div',{class:'lane'},E('i',{},'🐢'));const area=E('div'),info=E('div',{class:'msg',hidden:''});
+ const mv=()=>{const W=l1.clientWidth||300;l1.firstChild.style.right=Math.min(me/N,1)*(W-50)+'px';l2.firstChild.style.right=Math.min(bot/N,1)*(W-50)+'px'};
+ const end=win=>{if(over)return;over=true;clearInterval(window._tm);area.innerHTML='';info.hidden=false;info.className='msg '+(win?'ok':'no');info.textContent=win?'🏆 فزتَ بالسباق!':'وصلت السلحفاة أولًا. أعد المحاولة بالضغط على «ابدأ من جديد».';fin({score:me,max:N})};
+ const next=()=>{area.innerHTML='';if(i>=N){end(me>=bot);return}area.append(askQ(Q[i],(ok)=>{if(over)return;me++;i++;mv();if(me>=N)end(true);else next()},true))};
+ const start=E('button',{class:'btn gold',type:'button',onclick:()=>{start.remove();next();window._tm=setInterval(()=>{bot++;mv();if(bot>=N&&!over)end(false)},9000)}},'ابدأ السباق');
+ box.append(l1,l2,E('div',{class:'row'},start),area,info);return box}
+function actBox(fin){
+ const Q=shuffle(pool()).slice(0,6);const bonus=new Set(shuffle([0,1,2,3,4,5]).slice(0,2));let opened=0,first=0;
+ const box=E('div',{class:'card'},E('div',{class:'q'},'اختر صندوقًا. بعض الصناديق ⭐ تعطي نقاطًا مضاعفة!'));const g=E('div',{class:'boxes'});const area=E('div');
+ Q.forEach((it,k)=>{const b=E('button',{class:'bx',type:'button',onclick:()=>{if(b.classList.contains('open')||area.firstChild)return;
+   area.append(E('div',{class:'idea'},E('b',{},bonus.has(k)?'⭐ صندوق مضاعف! ':'📦 '),askQ(it,(ok,f)=>{area.innerHTML='';b.classList.add('open');b.textContent=ok?(bonus.has(k)?'⭐':'✅'):'❌';if(ok&&bonus.has(k))good(true);if(f)first++;opened++;if(opened===Q.length)fin({score:first,max:Q.length})},false)))}},'🎁');g.append(b)});
+ box.append(g,area);return box}
+function actDuel(fin){
+ const box=E('div',{class:'card'},E('div',{class:'q'},'لاعبان أو فريقان على الشاشة نفسها: يتناوبان على الأسئلة، ولكل إجابة صحيحة نقطة.'));
+ const n1=E('input',{class:'tin',value:'فريق ١'}),n2=E('input',{class:'tin',value:'فريق ٢'});const area=E('div'),score=E('div',{class:'row'});let sc=[0,0],r=0,Q=[],names=[];
+ const draw=()=>{score.innerHTML='';names.forEach((n,k)=>score.append(E('span',{class:'team'+(k===r%2?' turn':'')},n+': '+AR(sc[k]))))};
+ const next=()=>{area.innerHTML='';if(r>=Q.length){const w=sc[0]===sc[1]?'تعادل! 🤝':'الفائز: '+(sc[0]>sc[1]?names[0]:names[1])+' 🏆';area.append(E('div',{class:'msg ok'},w));fin({score:1,max:1});return}
+  draw();area.append(E('div',{class:'msg ok'},'الدور على: '+names[r%2]),askQ(Q[r],(ok)=>{if(ok)sc[r%2]++;r++;next()},false))};
+ const st=E('button',{class:'btn gold',type:'button',onclick:()=>{names=[n1.value||'فريق ١',n2.value||'فريق ٢'];Q=shuffle(pool()).slice(0,8);st.parentNode.remove();next()}},'ابدأ');
+ box.append(E('div',{class:'row'},n1,n2,st),score,area);return box}
+function actWords(fin){
+ const R=7,C=7,G=Array.from({length:R},()=>Array(C).fill(''));const put=(r,c,w,dr,dc)=>[...w].forEach((ch,k)=>G[r+dr*k][c+dc*k]=ch);
+ const W=[['أنا',0,0,0,1],['نحن',2,2,0,1],['أنت',4,0,0,1],['هو',0,6,1,0],['هي',3,5,1,0],['هم',6,3,0,1]];W.forEach(([w,r,c,dr,dc])=>put(r,c,w,dr,dc));
+ const pr='بتثجخدذرزسشصضطظعغفقكلمنوي';for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(!G[r][c])G[r][c]=pr[(r*7+c*3)%pr.length];
+ const box=E('div',{class:'card'},E('div',{class:'q'},'ابحث عن ٦ ضمائر منفصلة مخبّأة (أفقيًّا أو عموديًّا): المس أول حرف ثم المس آخر حرف.'));
+ const found=new Set();const list=E('div',{class:'ex ar'},W.map(x=>E('span',{id:'w_'+x[0]},x[0])));const info=E('div',{class:'msg',hidden:''});let a=null;
+ const g=E('div',{class:'grid',style:`grid-template-columns:repeat(${C},42px)`});const cells={};
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=E('button',{class:'cell',type:'button'},G[r][c]);cells[r+','+c]=b;b.onclick=()=>{
+   if(!a){a=[r,c];b.classList.add('s');return}
+   const [r0,c0]=a;a=null;g.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));
+   const dr=Math.sign(r-r0),dc=Math.sign(c-c0);if((dr&&dc)||(!dr&&!dc&&0)){return}
+   const len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;let t='';const cs=[];for(let k=0;k<len;k++){t+=G[r0+dr*k][c0+dc*k];cs.push([r0+dr*k,c0+dc*k])}
+   const hit=W.find(x=>(x[0]===t||[...x[0]].reverse().join('')===t)&&!found.has(x[0]));
+   if(hit){found.add(hit[0]);cs.forEach(([y,x])=>cells[y+','+x].classList.add('f'));$('#w_'+hit[0]).style.background='var(--okbg)';good(true);if(found.size===W.length){info.hidden=false;info.className='msg ok';info.textContent='وجدتَ كل الضمائر!';fin({score:W.length,max:W.length})}}
+   else{info.hidden=false;info.className='msg no';info.textContent='ليست كلمة من القائمة. حاول مرة أخرى.';bad(null)}}; g.append(b)}
+ box.append(list,g,info);return box}
+function actCross(fin){
+ // أنت (أفقي، صف ١)، نحن (رأسي، العمود ٢)، أنا (أفقي، صف ٣)
+ const cells={'1,0':'أ','1,1':'ن','1,2':'ت','2,1':'ح','3,1':'ن','3,0':'أ','3,2':'ا'};
+ const box=E('div',{class:'card'},E('div',{class:'q'},'كلمات متقاطعة مصغّرة: اكتب الحروف في الخانات (بلا تشكيل).'),
+  E('div',{class:'ex'},E('span',{},'١ أفقي (الصف الأول): ضمير مخاطَب مذكر'),E('span',{},'٢ رأسي (العمود الأوسط): ضمير للمتكلم ومعه غيره'),E('span',{},'٣ أفقي (الصف الثالث): ضمير للمتكلم وحده')));
+ const g=E('div',{class:'cw',style:'grid-template-columns:repeat(3,46px)'});const inp={};
+ for(let r=1;r<=3;r++)for(let c=0;c<3;c++){const k=r+','+c;if(cells[k]){const i=E('input',{maxlength:'1',autocomplete:'off','aria-label':'خانة'});inp[k]=i;g.append(i)}else g.append(E('div',{class:'x'}))}
+ const info=E('div',{class:'msg',hidden:''});
+ const chk=E('button',{class:'btn gold',type:'button',onclick:()=>{let ok=0,all=0;for(const k in cells){all++;const i=inp[k];if(norm(i.value)===norm(cells[k])){ok++;i.style.borderColor='var(--ok)';i.style.background='var(--okbg)'}else{i.style.borderColor='var(--bad)'}}
+   info.hidden=false;info.className='msg '+(ok===all?'ok':'no');info.textContent=ok===all?'أحسنت! أتممتَ الشبكة.':`صحيح ${AR(ok)} من ${AR(all)} خانات.`;if(ok===all){for(let i=0;i<ok;i++)good(true);fin({score:1,max:1})}else bad(null)}},'تحقّق');
+ box.append(g,E('div',{class:'row'},chk),info);return box}
+
+/* ---- الخطوات ---- */
+const L=LESSON;const steps=[];
+const stepResult=(id)=>(r)=>{const p=r.max?r.score/r.max:1;const st=p>=.9?3:p>=.6?2:1;if(!(S.stars[id]>=st))S.stars[id]=st;S.done[id]=1;save();unlock();drawDots()};
+const starsRow=(id)=>E('div',{class:'stars',id:'stars-'+id},'☆☆☆');
+function blanks(txt){const f=E('div',{class:'q'});txt.split(/(\{[^}]+\})/).forEach(p=>{const m=p.match(/^\{(.+)\}$/);if(m){const b=E('button',{class:'blank',type:'button',onclick:()=>{b.textContent=m[1];b.classList.add('on')}},'؟؟؟');f.append(b)}else f.append(p)});return f}
+steps.push({id:'intro',title:'البداية',render(m,fin){
+ m.append(E('h2',{},'ما الضمير؟'),owl('سالم',L.intro.kid,1),owl('البومة الحكيمة',L.intro.owl),
+  E('div',{class:'idea'},E('h3',{},'خريطة الضمائر'),E('p',{},'ثلاثة أقسام: ',E('b',{},'المتصل'),'، و',E('b',{},'المنفصل'),' (متكلم ومخاطَب وغائب)، و',E('b',{},'المستتر'),'. سنتعلّمها واحدًا بعد واحد، ثم نلعب بها.')));fin({score:1,max:1})}});
+L.parts.forEach(p=>steps.push({id:p.id,title:p.title,render(m,fin){
+ m.append(E('h2',{},p.title));
+ m.append(E('div',{class:'idea'},E('h3',{},'💡 الفكرة في دقيقة'),E('p',{},p.idea),VIDEO[p.id]?E('div',{class:'video'},E('iframe',{src:VIDEO[p.id],allowfullscreen:'',title:'الفكرة في دقيقة'})):E('div',{class:'video'},'🎬 هنا يُوضع فيديو قصير للفكرة (يُضاف لاحقًا)')));
+ m.append(E('div',{class:'card'},E('b',{},'١) اكتشف:'),E('div',{class:'ex ar'},p.ex.map(x=>E('span',{},x))),E('div',{class:'q'},p.ask),blanks(p.concl)));
+ m.append(E('div',{class:'card'},E('b',{},'٢) القاعدة:'),E('div',{class:'rulecard'},p.uses.map(u=>E('div',{},E('b',{},u[0]+':'),E('span',{class:'ar'},u[1]))),E('div',{class:'warn'},E('b',{},'حذارِ:'),E('span',{},p.warn)))));
+ if(!p.pre)m.append(E('div',{class:'q'},E('b',{},'٣) جرّب بنفسك:')));
+ const acts=[];const tot={score:0,max:0};let n=0;const want=(p.pre?1:0)+1;
+ const f=r=>{tot.score+=r.score;tot.max+=r.max;if(++n===want){stepResult(p.id)(tot);showStars(p.id)}};
+ if(p.pre){const q=p.pre;m.append(E('div',{class:'q'},E('b',{},'٣) جرّب بنفسك (النشاط الأول):')));
+  m.append(q.t==='gap'?actGap(q,f):q.t==='order'?actOrder(q,f):q.t==='type'?actType(q.items,f,q.q):actChoose(q.items,f,q.q));
+  m.append(E('div',{class:'q'},E('b',{},'النشاط الثاني:')))}
+ m.append(p.tap?actTap(p.tap.q,p.tap.text,p.tap.min,f):actChoose(p.choose.items,f,p.choose.q));m.append(starsRow(p.id));showStars(p.id)}}));
+steps.push({id:'map',title:'خريطة الضمائر',render(m,fin){
+ m.append(E('h2',{},'خريطة الضمائر'),E('p',{},'المس أي صندوق لتراه يتفتّح. هذه صورة ما تعلّمتَه:'));
+ const g=E('div',{class:'mapgrid'});[['المتصل','كتبتُ • كتابُهُ • لكَ','يلتصق بكلمة قبله'],['المنفصل: متكلم','أنا • نحنُ','يقف وحده'],['المنفصل: مخاطَب','أنتَ • أنتِ • أنتم','يقف وحده'],['المنفصل: غائب','هو • هي • هم','يقف وحده'],['المستتر','يكتبُ ← هو • اكتبْ ← أنتَ','نقدّره ولا نراه']].forEach(([a,b,c])=>{const bx=E('div',{class:'mapbox',role:'button',tabindex:'0'},E('h4',{},a),E('div',{class:'ar',hidden:''},b,E('br'),E('small',{},c)));bx.onclick=()=>{bx.lastChild.hidden=!bx.lastChild.hidden};g.append(bx)});m.append(g,E('h3',{},'بطاقات المراجعة (المس البطاقة لتقلبها)'),actFlip([['أنا','ضمير منفصل للمتكلم وحده'],['نحنُ','ضمير منفصل للمتكلم ومعه غيره'],['أنتِ','ضمير منفصل للمخاطَبة'],['هم','ضمير منفصل للجماعة الغائبة'],['كتابي (الياء)','ضمير متصل للمتكلم'],['اكتبْ','فاعله مستتر تقديره أنتَ']]));fin({score:1,max:1})}});
+steps.push({id:'c1',title:'تدريب: الفرز',render(m,fin){const f=stepResult('c1');m.append(E('h2',{},'تدريب ١: فرز الضمائر'),actSort(L.sort1,r=>{f(r);showStars('c1')}),starsRow('c1'));showStars('c1')}});
+steps.push({id:'c2',title:'تدريب: المتصل والمنفصل والمستتر',render(m,fin){const f=stepResult('c2');m.append(E('h2',{},'تدريب ٢: ما نوعه؟'),actSort(L.sort2,r=>{f(r);showStars('c2')}),starsRow('c2'));showStars('c2')}});
+steps.push({id:'c3',title:'الدخيلة',render(m,fin){const f=stepResult('c3');m.append(E('h2',{},'تدريب ٣: الكلمة الدخيلة'),actOdd(L.odd,r=>{f(r);showStars('c3')}),starsRow('c3'));showStars('c3')}});
+steps.push({id:'c4',title:'التوصيل',render(m,fin){const f=stepResult('c4');m.append(E('h2',{},'تدريب ٤: وصّل'),actMatch(L.pairs,r=>{f(r);showStars('c4')}),starsRow('c4'));showStars('c4')}});
+steps.push({id:'c5',title:'الكتابة',render(m,fin){const f=stepResult('c5');let n=0,tot={score:0,max:0};const part=r=>{tot.score+=r.score;tot.max+=r.max;if(++n===2){f(tot);showStars('c5')}};
+ m.append(E('h2',{},'تدريب ٥: اكتب الضمير'),actType(L.fill,part,'استبدل بالاسم الظاهر ضميرًا منفصلًا مناسبًا:'),actType(L.suffix,part,'اكتب الضمير المتصل (بلا تشكيل):'),starsRow('c5'));showStars('c5')}});
+steps.push({id:'speed',title:'التحدّي السريع',render(m,fin){const f=stepResult('speed');m.append(E('h2',{},'التحدّي السريع: صح أم خطأ؟'),owl('البومة الحكيمة','اختر «وضع الدقة» لتفكّر بهدوء، أو «بوقت» لتجرّب سرعتك.'),actTF(L.tf,r=>{f(r);showStars('speed')}),starsRow('speed'));showStars('speed')}});
+steps.push({id:'race',title:'السباق',render(m){const f=stepResult('race');m.append(E('h2',{},'لعبة السباق'),actRace(r=>{f(r);showStars('race')}),starsRow('race'));showStars('race')}});
+steps.push({id:'box',title:'الصندوق المفاجئ',render(m){const f=stepResult('box');m.append(E('h2',{},'الصندوق المفاجئ'),actBox(r=>{f(r);showStars('box')}),starsRow('box'));showStars('box')}});
+steps.push({id:'duel',title:'تحدّي فريقين',render(m){const f=stepResult('duel');m.append(E('h2',{},'تحدّي فريقين'),actDuel(r=>{f(r);showStars('duel')}),starsRow('duel'));showStars('duel')}});
+steps.push({id:'wsearch',title:'البحث عن الكلمات',render(m){const f=stepResult('wsearch');m.append(E('h2',{},'البحث عن الكلمات'),actWords(r=>{f(r);showStars('wsearch')}),starsRow('wsearch'));showStars('wsearch')}});
+steps.push({id:'cross',title:'الكلمات المتقاطعة',render(m){const f=stepResult('cross');m.append(E('h2',{},'كلمات متقاطعة'),actCross(r=>{f(r);showStars('cross')}),starsRow('cross'));showStars('cross')}});
+steps.push({id:'final',title:'النص الختامي',render(m,fin){const f=stepResult('final');let n=0,tot={score:0,max:0};const part=r=>{tot.score+=r.score;tot.max+=r.max;if(++n===2){f(tot);showStars('final')}};
+ m.append(E('h2',{},'مساعدة الأم'),actTap(L.final.q,L.final.text,L.final.min,part),actChoose([[L.final.mcq[0],L.final.mcq[1],L.final.mcq[2],L.final.mcq[3]]],part),starsRow('final'));showStars('final')}});
+steps.push({id:'review',title:'مراجعة الأخطاء',render(m,fin){const f=stepResult('review');m.append(E('h2',{},'مراجعة أخطائك'));
+ const mis=S.mist.filter(x=>x&&x.opts&&x.q);if(!mis.length){m.append(E('div',{class:'msg ok'},'لا أخطاء مسجّلة! 🎉 أنت جاهز.'));f({score:1,max:1});return}
+ m.append(E('p',{},'هذه الأسئلة التي أخطأتَ فيها. أعد المحاولة:'),actChoose(mis.slice(-8).map(x=>[x.q,x.opts,x.ans,'فكّر مرة أخرى في القاعدة.']),r=>{S.mist=[];save();f({score:1,max:1})}))}});
+steps.push({id:'tree',title:'شجرتك',render(m,fin){
+ const lit=id=>S.stars[id]?' lit':'';m.append(E('h2',{},'شجرة الضمائر'),E('p',{},'كلما أتقنتَ قسمًا تفتّح غصنه.'));
+ const T=E('div',{class:'tree'},E('div',{class:'node root'},'الضمير'),E('div',{class:'branches'},
+  E('div',{class:'branch'},E('div',{class:'node'+lit('p4')},'المتصل'),E('span',{class:'leaf'},'كتبتُ'),E('span',{class:'leaf'},'كتابُهُ'),E('span',{class:'leaf'},'لكَ')),
+  E('div',{class:'branch'},E('div',{class:'node lit'},'المنفصل'),E('div',{class:'branches'},
+    E('div',{class:'branch'},E('div',{class:'node'+lit('p1')},'المتكلم'),E('span',{class:'leaf'},'أنا'),E('span',{class:'leaf'},'نحنُ')),
+    E('div',{class:'branch'},E('div',{class:'node'+lit('p2')},'المخاطَب'),E('span',{class:'leaf'},'أنتَ'),E('span',{class:'leaf'},'أنتِ'),E('span',{class:'leaf'},'أنتم')),
+    E('div',{class:'branch'},E('div',{class:'node'+lit('p3')},'الغائب'),E('span',{class:'leaf'},'هو'),E('span',{class:'leaf'},'هي'),E('span',{class:'leaf'},'هم')))),
+  E('div',{class:'branch'},E('div',{class:'node'+lit('p5')},'المستتر'),E('span',{class:'leaf'},'يكتبُ ← هو'),E('span',{class:'leaf gold'},'اكتبْ ← أنتَ'))));
+ const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
+ m.append(T,E('div',{class:'card'},E('h3',{},'نتيجتك'),E('p',{},`النقاط: ${AR(S.pts)} · أفضل سلسلة صحيحة: ${AR(S.best)} · النجوم: ${AR(tot)}`),E('button',{class:'btn ghost',type:'button',onclick:()=>{if(confirm('هل تريد البدء من جديد؟')){S={pts:0,streak:0,best:0,cur:0,stars:{},mist:[],done:{}};save();location.reload()}}},'ابدأ من جديد')));fin({score:1,max:1})}});
+
+function showStars(id){const e=$('#stars-'+id);if(!e)return;const n=S.stars[id]||0;e.textContent='★'.repeat(n)+'☆'.repeat(3-n)}
+function drawDots(){const d=$('#dots');d.innerHTML='';steps.forEach((s,i)=>d.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(i===S.cur?' cur':''),title:s.title,'aria-label':s.title,onclick:()=>{if(i<=maxOpen())go(i)}})))}
+const maxOpen=()=>steps.length-1;
+function unlock(){$('#next').disabled=S.cur>=steps.length-1}
+function go(i){clearInterval(window._tm);S.cur=i;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);steps[i].render(m,stepResult(steps[i].id));drawDots();$('#prev').disabled=i===0;$('#next').textContent=i===steps.length-1?'انتهى':'التالي';unlock()}
+$('#prev').onclick=()=>S.cur>0&&go(S.cur-1);
+$('#next').onclick=()=>S.cur<steps.length-1&&go(S.cur+1);
+hud();go(Math.min(S.cur||0,maxOpen()));
+</script>
+</body>
+</html>
