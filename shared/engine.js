@@ -266,7 +266,7 @@ steps.push({id:'intro',title:'البداية',render(m,fin){
  m.append(E('div',{class:'card'},E('b',{},'أهدافك في هذا الدرس:'),E('ul',{},L.goals.map(g=>E('li',{},g)))));
  L.intro.forEach(d=>d.dlg.forEach(([w,t])=>m.append(owl(w,t,isKid(w)))));
  if(L.introBox)m.append(E('div',{class:'idea'},E('h3',{},L.introBox.title),E('div',{class:'rulecard'},L.introBox.rows.map(r=>E('div',{},E('b',{},r[0]+':'),E('span',{},r[1]))))));
- m.append(E('div',{class:'idea'},E('h3',{},'خريطة الدرس'),E('p',{},L.parts.map(p=>p.title).join(' ← ')+' ← ثم نلعب ونختبر أنفسنا.')));fin({score:1,max:1})}});
+ m.append(E('div',{class:'idea'},E('h3',{},'خريطة الدرس'),E('p',{},L.parts.length?L.parts.map(p=>p.title).join(' ← ')+' ← ثم نلعب ونختبر أنفسنا.':(L.introNote||''))));fin({score:1,max:1})}});
 L.parts.forEach((p,i)=>{const id='p'+(i+1);steps.push({id,title:p.title,render(m){
  m.append(E('h2',{},p.title));
  m.append(E('div',{class:'idea'},E('h3',{},'💡 الفكرة في دقيقة'),E('p',{},p.idea),VIDEO[id]?E('div',{class:'video'},E('iframe',{src:VIDEO[id],allowfullscreen:'',title:'الفكرة في دقيقة'})):E('div',{class:'video'},'🎬 هنا يُوضع فيديو قصير للفكرة (يُضاف لاحقًا)')));
@@ -282,7 +282,7 @@ L.parts.forEach((p,i)=>{const id='p'+(i+1);steps.push({id,title:p.title,render(m
  m.append(p.tap?actTap(p.tap.q,p.tap.text,p.tap.min,f):actChoose(p.choose.items,f,p.choose.q));
  if(p.star)m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},p.star)));
  m.append(starsRow(id));showStars(id)}})});
-steps.push({id:'map',title:'خريطة الدرس',render(m,fin){
+if(L.parts.length)steps.push({id:'map',title:'خريطة الدرس',render(m,fin){
  m.append(E('h2',{},'خريطة الدرس'),E('p',{},'المس أي صندوق لتراه يتفتّح. هذه صورة ما تعلّمتَه:'));
  const g=E('div',{class:'mapgrid'});L.parts.forEach(p=>{const bx=E('div',{class:'mapbox',role:'button',tabindex:'0'},E('h4',{},p.title),E('div',{class:'ar',hidden:''},plain(p.card[0][1]),E('br'),E('small',{},plain(p.card[1][1]))));bx.onclick=()=>{bx.lastChild.hidden=!bx.lastChild.hidden};g.append(bx)});
  m.append(g);if(L.star)m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},L.star)));
@@ -306,15 +306,15 @@ steps.push({id:'final',title:'النص الختامي',render(m){
  if(F.mcq)m.append(actChoose(F.mcq.map(q=>[q[0],q[1],q[2],q[3]||GEN_HINT]),part));
  accs.forEach(x=>{m.append(E('h3',{},x.title||x.ask||''));m.append(renderX(x,part))});
  m.append(starsRow('final'));showStars('final')}});
-steps.push({id:'test',title:'اختبار الدرس',render(m){
+steps.push({id:'test',title:L.testTitle||'اختبار الدرس',render(m){
  const f=stepResult('test');let n=0,tot={score:0,max:0};const part=r=>{tot.score+=r.score;tot.max+=r.max;if(++n===L.test.length){f(tot);showStars('test')}};
- m.append(E('h2',{},'اختبار الدرس'),E('p',{},'اختبار قصير، فيه أسئلة متنوعة. ثقتك بنفسك أهم من السرعة.'));
+ m.append(E('h2',{},L.testTitle||'اختبار الدرس'),E('p',{},'اختبار قصير، فيه أسئلة متنوعة. ثقتك بنفسك أهم من السرعة.'));
  L.test.forEach(x=>{m.append(renderX(x,part))});m.append(starsRow('test'));showStars('test')}});
 steps.push({id:'review',title:'مراجعة الأخطاء',render(m,fin){const f=stepResult('review');m.append(E('h2',{},'مراجعة أخطائك'));
  const mis=S.mist.filter(x=>x&&x.opts&&x.q);if(!mis.length){m.append(E('div',{class:'msg ok'},'لا أخطاء مسجّلة! 🎉 أنت جاهز.'));f({score:1,max:1});return}
  m.append(E('p',{},'هذه الأسئلة التي أخطأتَ فيها. أعد المحاولة:'),actChoose(mis.slice(-8).map(x=>[x.q,x.opts,x.ans,'فكّر مرة أخرى في القاعدة.']),r=>{S.mist=[];save();f({score:1,max:1})}))}});
 steps.push({id:'tree',title:'شجرتك',render(m,fin){
- const sp=L.tree.spec;const ids=L.treeIds||[];const lit=i=>(ids[i]&&S.stars[ids[i]])?' lit':'';
+ const sp=L.tree.spec;const ids=L.treeIds||[];const lit=i=>{if(L.treeLessons){try{const s=JSON.parse(localStorage.getItem('shemy_'+L.treeLessons[i]+'_v1')||'null');return s&&Object.keys(s.done||{}).length?' lit':''}catch(e){return ''}}return (ids[i]&&S.stars[ids[i]])?' lit':''};
  m.append(E('h2',{},'شجرة الدرس: '+L.tree.title),E('p',{},'كلما أتقنتَ قسمًا تفتّح غصنه.'));
  const T=E('div',{class:'tree'},E('div',{class:'node root'},sp.root),E('div',{class:'branches'},sp.branches.map((b,i)=>E('div',{class:'branch'},E('div',{class:'node'+lit(i)},b.title),b.leaves.map(l=>E('span',{class:'leaf'+(l.gold?' gold':'')},l.t))))));
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
