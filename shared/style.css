@@ -111,3 +111,30 @@ textarea.tin{text-align:right}
 .mem.ok{background:var(--okbg);border-color:var(--ok)}
 a.btn{display:inline-block;text-decoration:none}
 ul{margin:.3em 0;padding-inline-start:1.3em}
+/* ---- إضافات: السباق والفريقان والكلمات والفيديو والمجموعات ---- */
+.art{display:block;width:100%;height:auto}
+.owl .face{overflow:hidden;padding:2px}.owl .face .art{width:100%;height:100%}
+.video iframe.short{aspect-ratio:9/16;max-width:300px;display:block;margin:auto}
+.lane{position:relative;height:74px;margin:8px 0;border-radius:14px;background:linear-gradient(var(--soft),var(--card));border:2px dashed var(--line);overflow:hidden}
+.lane.me{border-color:var(--teal)}.lane.bot{border-color:#7fb069}
+.lane .flag{position:absolute;left:8px;top:18px;font-size:28px}
+.lane .runner{position:absolute;right:0;bottom:2px;width:64px;transition:right .6s ease-out;font-style:normal}
+.oddgroup{border:2px solid var(--line);border-radius:14px;padding:8px 12px 10px;margin:10px 0;background:var(--card)}
+.ogh{font-weight:700;color:var(--teal);margin-bottom:4px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px}
+.tbar{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--gold);transition:width 1s linear}
+.tlab{font-weight:700;min-width:2em}
+.wlist span{transition:all .3s}.wlist span.got{background:var(--okbg);text-decoration:line-through;color:var(--ok)}
+.popzone{height:92px;display:flex;align-items:center;justify-content:center;position:relative}
+.pop{position:relative;font-size:2.4rem;font-weight:700;color:var(--ok);animation:popin .35s cubic-bezier(.2,1.6,.4,1);text-shadow:0 2px 0 var(--okbg)}
+.pop.out{opacity:0;transform:translateY(-14px) scale(.9);transition:all .5s}
+.pop .sp{position:absolute;left:50%;top:50%;font-style:normal;font-size:1.3rem;color:var(--gold);opacity:0;animation:fly .9s ease-out forwards}
+@keyframes popin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+.wsgrid{display:grid;gap:4px;width:min(100%,420px);margin:6px auto;touch-action:none;user-select:none;-webkit-user-select:none;direction:rtl}
+.wsgrid .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6.2vw,30px);font-weight:700;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0;min-width:0}
+.wsgrid .cell.s{background:var(--sun);border-color:var(--gold)}
+.wsgrid .cell.f{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.wsgrid.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.card .wsgrid ~ .msg{margin-top:8px}

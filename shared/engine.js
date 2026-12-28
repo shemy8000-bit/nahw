@@ -13,7 +13,14 @@ const addTotal=n=>{try{const t=JSON.parse(localStorage.getItem(TOT)||'{"pts":0}'
 const hud=()=>{$('#pts').textContent='★ '+AR(S.pts)+' نقطة';$('#streak').textContent='🔥 '+AR(S.streak)};
 const good=(first)=>{const n=first?10:5;S.pts+=n;addTotal(n);if(first){S.streak++;S.best=Math.max(S.best,S.streak)}hud();save()};
 const bad=(q,opts,ans)=>{S.streak=0;if(opts)S.mist.push({q,opts,ans});hud();save()};
-const owl=(who,text,kid)=>E('div',{class:'owl'+(kid?' kid':'')},E('div',{class:'face'},kid?'🧒':'🦉'),E('div',{class:'say'},E('b',{},who+': '),text));
+
+/* ---- رسوم: بومة وسلحفاة (SVG) ---- */
+const _P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,_C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,_E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,_L=(d,s,w=4)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const OWL_SVG=(cls='')=>{const T='#2f98a3',D='#1f7480';return `<svg class="art ${cls}" viewBox="0 0 160 180" aria-hidden="true">`+_P('M34 88Q10 112 28 146Q46 136 48 104Z',D)+_P('M126 88Q150 112 132 146Q114 136 112 104Z',D)+_L('M62 160V170M56 172H70M98 160V170M90 172H104','#f0962a',6)+_P('M80 28Q128 28 130 84Q136 162 80 164Q24 162 30 84Q32 28 80 28Z',T)+_P('M34 40Q36 24 40 18Q52 26 60 34ZM126 40Q124 24 120 18Q108 26 100 34Z',T)+_E(80,122,34,36,'#fff0d2')+_L('M66 112Q70 118 74 112M86 112Q90 118 94 112M76 126Q80 132 84 126M62 128Q66 134 70 128M90 128Q94 134 98 128','#e4c48c',2.5)+_E(58,66,22,21,'#c9edf0')+_E(102,66,22,21,'#c9edf0')+_C(58,64,15,'#fff')+_C(102,64,15,'#fff')+_C(58,65,10,'#175d74')+_C(102,65,10,'#175d74')+_C(58,65,6,'#0d2630')+_C(102,65,6,'#0d2630')+_C(61,60,3,'#fff')+_C(105,60,3,'#fff')+_P('M72 74H88L80 88Z','#f0962a')+_L('M56 98Q80 112 104 98','#e9b02e',3)+_P('M36 26L80 8L124 26L80 44Z','#23395d')+_P('M56 34V46Q80 56 104 46V34L80 44Z','#182a47')+_L('M80 26L42 32V52','#ffc93c',3)+_P('M38 52H46L48 62H36Z','#ffc93c')+'</svg>'};
+// سلحفاة تنظر إلى اليسار (اتجاه السباق في الصفحة العربية)
+const TURTLE_SVG=(cls='')=>`<svg class="art ${cls}" viewBox="0 0 140 90" aria-hidden="true">`+_E(70,82,50,5,'#0b2f3a','opacity=".18"')+_E(36,68,9,12,'#7fb069')+_E(100,70,9,12,'#7fb069')+_P('M122 66Q134 66 138 76Q126 76 118 72Z','#7fb069')+_P('M18 56Q8 46 14 38Q24 32 34 42Q38 52 30 60Z','#8fc27a')+_C(22,44,2.6,'#12323d')+_L('M14 50Q18 54 24 52','#12323d',2)+_P('M22 66Q20 26 70 22Q120 26 118 66Z','#3f8f5e')+_P('M22 66Q20 26 70 22Q96 24 108 40Q70 40 22 66Z','#4fa872','opacity=".55"')+_L('M50 30L46 50L62 62M86 28L92 48L74 60M46 50L30 58M92 48L112 56M62 62L74 60','#2b6e46',3)+_P('M62 36L80 36L88 48L80 58L62 58L54 48Z','#ffd25e','opacity=".85"')+_E(70,68,52,6,'#e9d08f')+_E(52,76,10,9,'#8fc27a')+_E(86,76,10,9,'#8fc27a')+'</svg>';
+const svgEl=s=>{const d=document.createElement('div');d.innerHTML=s;return d.firstChild};
+const owl=(who,text,kid)=>{const f=E('div',{class:'face'});if(kid)f.append('🧒');else f.append(svgEl(OWL_SVG()));return E('div',{class:'owl'+(kid?' kid':'')},f,E('div',{class:'say'},E('b',{},who+': '),text))};
 
 function actTap(q,text,min,fin){
  const box=E('div',{class:'card'},E('div',{class:'q'},q));const tg=[];
@@ -65,11 +72,11 @@ function actType(items,fin,title){
   box.append(E('div',{class:'row'},E('span',{class:'q'},q),inp,b,m))});return box}
 function actOdd(items,fin){
  const box=E('div',{class:'card'},E('div',{class:'q'},'ابحث عن الكلمة الدخيلة في كل مجموعة:'));let first=0,done=0;
- items.forEach(([w,ans,why],gi)=>{let tried=false,fin2=false;const g=E('div',{class:'chips'});const m=E('div',{class:'msg',hidden:''});
+ items.forEach(([w,ans,why],gi)=>{let tried=false,fin2=false;const g=E('div',{class:'chips'});const m=E('div',{class:'msg',hidden:''});const grp=E('div',{class:'oddgroup'},E('div',{class:'ogh'},'المجموعة '+AR(gi+1)));
   w.forEach((x,k)=>g.append(E('button',{class:'chip',type:'button',onclick:function(){if(fin2)return;
     if(k===ans){this.classList.add('ok');fin2=true;good(!tried);if(!tried)first++;m.hidden=false;m.className='msg ok';m.textContent=why;done++;if(done===items.length)fin({score:first,max:items.length})}
     else{this.classList.add('no');if(!tried){tried=true;bad(null)}m.hidden=false;m.className='msg no';m.textContent='ليست هذه. فكّر في القسم الذي تنتمي إليه كل كلمة.'}}},x)));
-  box.append(g,m)});return box}
+  grp.append(g,m);box.append(grp)});return box}
 function actMatch(pairs,fin,q){
  const box=E('div',{class:'card'},E('div',{class:'q'},q||'صِل كل كلمة بما يناسبها: المس عنصرًا من اليمين ثم المس ما يناسبه.'));let selR=null,n=0,first=0,mist=new Set();
  const R=E('div'),Lc=E('div');const info=E('div',{class:'msg',hidden:''});
@@ -171,29 +178,42 @@ function actMemory(pairs,fin,q){
      if(found===pairs.length){info.hidden=false;info.className='msg ok';info.textContent=`أحسنت! أنهيتَ اللعبة في ${AR(tries)} محاولة.`;fin({score:Math.max(1,pairs.length*2-tries+pairs.length),max:pairs.length*2})}}
     else{lock=true;setTimeout(()=>{a.classList.remove('on');b.classList.remove('on');lock=false},900)}}};g.append(c)});
  box.append(g,info);return box}
-// البحث عن الكلمات: توضع الكلمات أفقيًّا أو رأسيًّا تلقائيًّا
+// البحث عن الكلمات: سحب بالإصبع (أو الفأرة) على الحروف بخط مستقيم أفقيًّا أو رأسيًّا
 function actWords(cfg,fin){
  const W0=cfg.words.map(w=>[...w.replace(/[\u064B-\u0652\s]/g,'')]);const R=cfg.size||7,C=cfg.size||7;
  let G,W;
- for(let tr=0;tr<200;tr++){G=Array.from({length:R},()=>Array(C).fill(''));W=[];let ok=true;
+ for(let tr=0;tr<300;tr++){G=Array.from({length:R},()=>Array(C).fill(''));W=[];let ok=true;
   for(const ch of shuffle(W0)){let placed=false;for(let t=0;t<80&&!placed;t++){const v=Math.random()<.5;const r=Math.random()*(v?R-ch.length+1:R)|0,c=Math.random()*(v?C:C-ch.length+1)|0;
     let fit=true;for(let k=0;k<ch.length;k++){const x=G[r+(v?k:0)][c+(v?0:k)];if(x&&x!==ch[k]){fit=false;break}}
     if(fit){for(let k=0;k<ch.length;k++)G[r+(v?k:0)][c+(v?0:k)]=ch[k];W.push([ch.join(''),r,c,v?1:0,v?0:1]);placed=true}}
    if(!placed){ok=false;break}}
   if(ok)break}
  const pr='بتثجخدذرزسشصضطظعغفقكلمنوي';let h=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(!G[r][c]){h=(h*7+r*3+c*5+1)%pr.length;G[r][c]=pr[h]}
- const box=E('div',{class:'card'},E('div',{class:'q'},`ابحث عن ${AR(W.length)} كلمات مخبّأة (أفقيًّا أو رأسيًّا): المس أول حرف ثم المس آخر حرف.${cfg.hint?' '+cfg.hint:''}`));
- const found=new Set();const list=E('div',{class:'ex ar'},W.map(x=>E('span',{id:'w_'+x[0]},cfg.show===false?'؟؟؟':x[0])));const info=E('div',{class:'msg',hidden:''});let a=null;
- const g=E('div',{class:'grid',style:`grid-template-columns:repeat(${C},42px)`});const cells={};
- for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=E('button',{class:'cell',type:'button'},G[r][c]);cells[r+','+c]=b;b.onclick=()=>{
-   if(!a){a=[r,c];b.classList.add('s');return}
-   const [r0,c0]=a;a=null;g.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));
-   const dr=Math.sign(r-r0),dc=Math.sign(c-c0);if(dr&&dc)return;
-   const len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;let t='';const cs=[];for(let k=0;k<len;k++){t+=G[r0+dr*k][c0+dc*k];cs.push([r0+dr*k,c0+dc*k])}
-   const hit=W.find(x=>(x[0]===t||[...x[0]].reverse().join('')===t)&&!found.has(x[0]));
-   if(hit){found.add(hit[0]);cs.forEach(([y,x])=>cells[y+','+x].classList.add('f'));const s=document.getElementById('w_'+hit[0]);s.style.background='var(--okbg)';s.textContent=hit[0];good(true);if(found.size===W.length){info.hidden=false;info.className='msg ok';info.textContent='وجدتَ كل الكلمات!';fin({score:W.length,max:W.length})}}
-   else{info.hidden=false;info.className='msg no';info.textContent='ليست كلمة من القائمة. حاول مرة أخرى.';bad(null)}}; g.append(b)}
- box.append(list,g,info);return box}
+ const box=E('div',{class:'card'},E('div',{class:'q'},`ابحث عن ${AR(W.length)} كلمات مخبّأة: اسحب بإصبعك على حروف الكلمة (أفقيًّا أو رأسيًّا).${cfg.hint?' '+cfg.hint:''}`));
+ const found=new Set();const list=E('div',{class:'ex ar wlist'},W.map(x=>E('span',{id:'w_'+x[0]},cfg.show===false?'؟؟؟':x[0])));
+ const zone=E('div',{class:'popzone','aria-live':'polite'});const info=E('div',{class:'msg',hidden:''});
+ const g=E('div',{class:'wsgrid',style:`grid-template-columns:repeat(${C},1fr)`});const cells={};
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=E('div',{class:'cell'},G[r][c]);b._r=r;b._c=c;cells[r+','+c]=b;g.append(b)}
+ let a=null,cur=[];
+ const clear=()=>g.querySelectorAll('.cell.s').forEach(x=>x.classList.remove('s'));
+ const cellAt=e=>{const t=(document.elementFromPoint&&document.elementFromPoint(e.clientX,e.clientY))||e.target;return t&&t.closest?t.closest('.cell'):null};
+ const line=(b)=>{ // خط مستقيم من نقطة البداية إلى أقرب اتجاه أفقي أو رأسي
+  const dr=b._r-a._r,dc=b._c-a._c;const horiz=Math.abs(dc)>=Math.abs(dr);const len=horiz?Math.abs(dc):Math.abs(dr);const sr=horiz?0:Math.sign(dr),sc=horiz?Math.sign(dc):0;
+  const out=[];for(let k=0;k<=len;k++)out.push([a._r+sr*k,a._c+sc*k]);return out};
+ const paint=()=>{clear();cur.forEach(([r,c])=>cells[r+','+c].classList.add('s'))};
+ const burst=(word)=>{zone.innerHTML='';const p=E('div',{class:'pop'},E('b',{},word));for(let k=0;k<10;k++){const s=E('i',{class:'sp'},['✦','★','✨'][k%3]);s.style.setProperty('--x',(Math.cos(k/10*6.283)*90|0)+'px');s.style.setProperty('--y',(Math.sin(k/10*6.283)*50|0)+'px');s.style.animationDelay=(k*30)+'ms';p.append(s)}zone.append(p);setTimeout(()=>{if(p.parentNode===zone)p.classList.add('out')},1500);setTimeout(()=>{if(p.parentNode===zone)p.remove()},2100);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
+ const finish=()=>{if(!a)return;const t=cur.map(([r,c])=>G[r][c]).join('');a=null;
+  const hit=W.find(x=>(x[0]===t||[...x[0]].reverse().join('')===t)&&!found.has(x[0]));
+  if(hit&&cur.length>1){found.add(hit[0]);cur.forEach(([y,x])=>{const e=cells[y+','+x];e.classList.remove('s');e.classList.add('f')});const sp=document.getElementById('w_'+hit[0]);sp.classList.add('got');sp.textContent=hit[0];good(true);burst(hit[0]);info.hidden=true;
+   if(found.size===W.length){info.hidden=false;info.className='msg ok';info.textContent='وجدتَ كل الكلمات!';fin({score:W.length,max:W.length})}}
+  else{if(cur.length>1){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),350);bad(null)}clear()}
+  cur=[]};
+ g.addEventListener('pointerdown',e=>{const b=cellAt(e);if(!b)return;e.preventDefault();a=b;cur=[[b._r,b._c]];paint()});
+ const move=e=>{if(!a)return;const b=cellAt(e);if(!b)return;e.preventDefault();cur=line(b);paint()};
+ g.addEventListener('pointermove',move);
+ g.addEventListener('pointerup',finish);g.addEventListener('pointercancel',()=>{a=null;cur=[];clear()});
+ g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')finish()});
+ box.append(list,zone,g,info);return box}
 
 /* ---- تحويل بيانات التمارين إلى أنشطة ---- */
 const clean=t=>(t||'').replace(/^[^:]*:\s*/,'');
@@ -229,13 +249,16 @@ function askQ(it,cb,retry){const [q,opts,ans,hint]=it;let tried=false;const box=
 /* ---- ألعاب ---- */
 function actRace(fin){
  const N=8,Q=shuffle(pool()).slice(0,N);let me=0,bot=0,i=0,over=false;
- const box=E('div',{class:'card'},E('div',{class:'q'},'سباق: أجب إجابات صحيحة لتتقدّم 🦉 قبل أن تصل السلحفاة 🐢 إلى خط النهاية (٨ أسئلة).'));
- const l1=E('div',{class:'lane'},E('i',{},'🦉')),l2=E('div',{class:'lane'},E('i',{},'🐢'));const area=E('div'),info=E('div',{class:'msg',hidden:''});
- const mv=()=>{const W=l1.clientWidth||300;l1.firstChild.style.right=Math.min(me/N,1)*(W-50)+'px';l2.firstChild.style.right=Math.min(bot/N,1)*(W-50)+'px'};
- const end=win=>{if(over)return;over=true;clearInterval(window._tm);area.innerHTML='';info.hidden=false;info.className='msg '+(win?'ok':'no');info.textContent=win?'🏆 فزتَ بالسباق!':'وصلت السلحفاة أولًا. أعد المحاولة بالضغط على «ابدأ من جديد».';fin({score:me,max:N})};
+ const box=E('div',{class:'card'},E('div',{class:'q'},'سباق: أجب إجابات صحيحة لتتقدّم البومة قبل أن تصل السلحفاة إلى خط النهاية (٨ أسئلة).'));
+ const mk=(art,cls)=>{const l=E('div',{class:'lane '+cls},E('span',{class:'flag'},'🏁'));const r=E('i',{class:'runner'});r.append(svgEl(art));l.append(r);return l};
+ const l1=mk(OWL_SVG(),'me'),l2=mk(TURTLE_SVG(),'bot');const area=E('div'),info=E('div',{class:'msg',hidden:''});
+ const mv=()=>{const W=l1.clientWidth||300,rw=64;l1.querySelector('.runner').style.right=Math.min(me/N,1)*(W-rw-34)+'px';l2.querySelector('.runner').style.right=Math.min(bot/N,1)*(W-rw-34)+'px'};
+ const restart=()=>{over=true;clearInterval(window._tm);const nb=actRace(fin);box.replaceWith(nb)};
+ const again=E('button',{class:'btn ghost',type:'button',onclick:restart},'ابدأ من جديد');
+ const end=win=>{if(over)return;over=true;clearInterval(window._tm);area.innerHTML='';info.hidden=false;info.className='msg '+(win?'ok':'no');info.textContent=win?'🏆 فزتَ بالسباق!':'وصلت السلحفاة أولًا. لا بأس، جرّب مرة أخرى.';again.classList.remove('ghost');again.classList.add('gold');fin({score:me,max:N})};
  const next=()=>{area.innerHTML='';if(i>=N){end(me>=bot);return}area.append(askQ(Q[i],(ok)=>{if(over)return;me++;i++;mv();if(me>=N)end(true);else next()},true))};
  const start=E('button',{class:'btn gold',type:'button',onclick:()=>{start.remove();next();window._tm=setInterval(()=>{bot++;mv();if(bot>=N&&!over)end(false)},9000)}},'ابدأ السباق');
- box.append(l1,l2,E('div',{class:'row'},start),area,info);return box}
+ box.append(l1,l2,E('div',{class:'row'},start,again),area,info);setTimeout(mv,0);return box}
 function actBox(fin){
  const Q=shuffle(pool()).slice(0,6);const bonus=new Set(shuffle([0,1,2,3,4,5]).slice(0,2));let opened=0,first=0;
  const box=E('div',{class:'card'},E('div',{class:'q'},'اختر صندوقًا. بعض الصناديق ⭐ تعطي نقاطًا مضاعفة!'));const g=E('div',{class:'boxes'});const area=E('div');
@@ -243,13 +266,21 @@ function actBox(fin){
    area.append(E('div',{class:'idea'},E('b',{},bonus.has(k)?'⭐ صندوق مضاعف! ':'📦 '),askQ(it,(ok,f)=>{area.innerHTML='';b.classList.add('open');b.textContent=ok?(bonus.has(k)?'⭐':'✅'):'❌';if(ok&&bonus.has(k))good(true);if(f)first++;opened++;if(opened===Q.length)fin({score:first,max:Q.length})},false)))}},'🎁');g.append(b)});
  box.append(g,area);return box}
 function actDuel(fin){
+ const SEC=15;
  const box=E('div',{class:'card'},E('div',{class:'q'},'لاعبان أو فريقان على الشاشة نفسها: يتناوبان على الأسئلة، ولكل إجابة صحيحة نقطة.'));
- const n1=E('input',{class:'tin',value:'فريق ١'}),n2=E('input',{class:'tin',value:'فريق ٢'});const area=E('div'),score=E('div',{class:'row'});let sc=[0,0],r=0,Q=[],names=[];
+ const n1=E('input',{class:'tin',value:'فريق ١','aria-label':'اسم الفريق الأول'}),n2=E('input',{class:'tin',value:'فريق ٢','aria-label':'اسم الفريق الثاني'});
+ const timed=E('input',{type:'checkbox',id:'duel_t'});const tl=E('label',{class:'chk','for':'duel_t'},timed,' بوقت (١٥ ثانية لكل سؤال، وهو اختياري)');
+ const area=E('div'),score=E('div',{class:'row'});let sc=[0,0],r=0,Q=[],names=[],useT=false,tm=0;
  const draw=()=>{score.innerHTML='';names.forEach((n,k)=>score.append(E('span',{class:'team'+(k===r%2?' turn':'')},n+': '+AR(sc[k]))))};
- const next=()=>{area.innerHTML='';if(r>=Q.length){const w=sc[0]===sc[1]?'تعادل! 🤝':'الفائز: '+(sc[0]>sc[1]?names[0]:names[1])+' 🏆';area.append(E('div',{class:'msg ok'},w));fin({score:1,max:1});return}
-  draw();area.append(E('div',{class:'msg ok'},'الدور على: '+names[r%2]),askQ(Q[r],(ok)=>{if(ok)sc[r%2]++;r++;next()},false))};
- const st=E('button',{class:'btn gold',type:'button',onclick:()=>{names=[n1.value||'فريق ١',n2.value||'فريق ٢'];Q=shuffle(pool()).slice(0,8);st.parentNode.remove();next()}},'ابدأ');
- box.append(E('div',{class:'row'},n1,n2,st),score,area);return box}
+ const next=()=>{clearInterval(tm);area.innerHTML='';if(r>=Q.length){const w=sc[0]===sc[1]?'تعادل! 🤝':'الفائز: '+(sc[0]>sc[1]?names[0]:names[1])+' 🏆';area.append(E('div',{class:'msg ok'},w));fin({score:1,max:1});return}
+  draw();let done=false;const q=Q[r];
+  const bar=E('div',{class:'tbar'},E('i',{}));const lab=E('span',{class:'tlab'},'');
+  area.append(E('div',{class:'msg ok'},'الدور على: '+names[r%2]),useT?E('div',{class:'row'},bar,lab):'',askQ(q,(ok)=>{if(done)return;done=true;clearInterval(tm);if(ok)sc[r%2]++;r++;next()},false));
+  if(useT){let left=SEC;lab.textContent=AR(left);bar.firstChild.style.width='100%';tm=setInterval(()=>{left--;lab.textContent=AR(Math.max(left,0));bar.firstChild.style.width=(left/SEC*100)+'%';
+    if(left<=0&&!done){done=true;clearInterval(tm);area.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('ok')});area.append(E('div',{class:'msg no'},'انتهى الوقت! الإجابة الصحيحة ظاهرة أمامك.'));r++;setTimeout(next,1600)}},1000)}};
+ const st=E('button',{class:'btn gold',type:'button',onclick:()=>{names=[n1.value||'فريق ١',n2.value||'فريق ٢'];useT=timed.checked;Q=shuffle(pool()).slice(0,8);setup.remove();next()}},'ابدأ');
+ const setup=E('div',{},E('div',{class:'row'},n1,n2),tl,E('div',{class:'row'},st));
+ box.append(setup,score,area);return box}
 
 /* ---- الخطوات ---- */
 const steps=[];
@@ -269,7 +300,7 @@ steps.push({id:'intro',title:'البداية',render(m,fin){
  m.append(E('div',{class:'idea'},E('h3',{},'خريطة الدرس'),E('p',{},L.parts.length?L.parts.map(p=>p.title).join(' ← ')+' ← ثم نلعب ونختبر أنفسنا.':(L.introNote||''))));fin({score:1,max:1})}});
 L.parts.forEach((p,i)=>{const id='p'+(i+1);steps.push({id,title:p.title,render(m){
  m.append(E('h2',{},p.title));
- m.append(E('div',{class:'idea'},E('h3',{},'💡 الفكرة في دقيقة'),E('p',{},p.idea),VIDEO[id]?E('div',{class:'video'},E('iframe',{src:VIDEO[id],allowfullscreen:'',title:'الفكرة في دقيقة'})):E('div',{class:'video'},'🎬 هنا يُوضع فيديو قصير للفكرة (يُضاف لاحقًا)')));
+ m.append(E('div',{class:'idea'},E('h3',{},'💡 الفكرة في دقيقة'),E('p',{},p.idea),VIDEO[id]?E('div',{class:'video'},E('iframe',{class:(VIDEO[id].v?'short':''),src:(VIDEO[id].src||VIDEO[id]),allow:'accelerometer; encrypted-media; picture-in-picture',allowfullscreen:'',title:'الفكرة في دقيقة'})):E('div',{class:'video'},'🎬 هنا يُوضع فيديو قصير للفكرة (يُضاف لاحقًا)')));
  (p.dlg||[]).forEach(([w,t])=>m.append(owl(w,t,isKid(w))));
  m.append(E('div',{class:'card'},E('b',{},'١) اكتشف:'),E('div',{class:'ex ar'},p.ex.map(x=>E('span',{},x))),E('div',{class:'q'},p.ask),blanks(p.concl)));
  m.append(E('div',{class:'card'},E('b',{},'٢) القاعدة:'),E('div',{class:'rulecard'},p.uses.map(u=>E('div',{},E('b',{},u[0].replace(/[:\s]+$/,'')+':'),E('span',{class:'ar'},u[1]))),p.warn?E('div',{class:'warn'},E('b',{},'حذارِ:'),E('span',{},p.warn)):'')));
@@ -297,7 +328,7 @@ simple('box','الصندوق المفاجئ',(m,f)=>{m.append(actBox(f))});
 simple('duel','تحدّي فريقين',(m,f)=>{m.append(actDuel(f))});
 if(L.words)simple('wsearch','البحث عن الكلمات',(m,f)=>{m.append(actWords(L.words,f))});
 if(L.memory||L.pairs)simple('mem','لعبة الذاكرة',(m,f)=>{m.append(actMemory(L.memory||L.pairs,f,L.memoryQ))});
-steps.push({id:'final',title:'النص الختامي',render(m){
+if(L.final)steps.push({id:'final',title:'النص الختامي',render(m){
  const F=L.final;const f=stepResult('final');const hand=[];if(F.tap)hand.push('tap');if(F.mcq)hand.push('mcq');const accs=(F.acts||[]);let n=0,tot={score:0,max:0};const want=hand.length+accs.length;
  const part=r=>{tot.score+=r.score;tot.max+=r.max;if(++n===want){f(tot);showStars('final')}};
  m.append(E('h2',{},F.title));
