@@ -276,7 +276,7 @@ function actDuel(fin){
   draw();let done=false;const q=Q[r];
   const bar=E('div',{class:'tbar'},E('i',{}));const lab=E('span',{class:'tlab'},'');
   area.append(E('div',{class:'msg ok'},'الدور على: '+names[r%2]),useT?E('div',{class:'row'},bar,lab):'',askQ(q,(ok)=>{if(done)return;done=true;clearInterval(tm);if(ok)sc[r%2]++;r++;next()},false));
-  if(useT){let left=SEC;lab.textContent=AR(left);bar.firstChild.style.width='100%';tm=setInterval(()=>{left--;lab.textContent=AR(Math.max(left,0));bar.firstChild.style.width=(left/SEC*100)+'%';
+  if(useT){let left=SEC;lab.textContent=AR(left);bar.firstChild.style.width='100%';window._tm=tm=setInterval(()=>{left--;lab.textContent=AR(Math.max(left,0));bar.firstChild.style.width=(left/SEC*100)+'%';
     if(left<=0&&!done){done=true;clearInterval(tm);area.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('ok')});area.append(E('div',{class:'msg no'},'انتهى الوقت! الإجابة الصحيحة ظاهرة أمامك.'));r++;setTimeout(next,1600)}},1000)}};
  const st=E('button',{class:'btn gold',type:'button',onclick:()=>{names=[n1.value||'فريق ١',n2.value||'فريق ٢'];useT=timed.checked;Q=shuffle(pool()).slice(0,8);setup.remove();next()}},'ابدأ');
  const setup=E('div',{},E('div',{class:'row'},n1,n2),tl,E('div',{class:'row'},st));
@@ -361,7 +361,7 @@ const idxOf=id=>steps.findIndex(s=>s.id===id);
  const isMore=s=>/^(x|a)\d+$/.test(s.id)||s.id==='final',isPlay=s=>/^(speed|race|box|duel|wsearch|mem)$/.test(s.id),isEnd=s=>s.id==='review'||s.id==='tree';
  const core=steps.filter(s=>!isMore(s)&&!isPlay(s)&&!isEnd(s)),more=steps.filter(isMore),play=steps.filter(isPlay),end=steps.filter(isEnd);
  core.forEach(s=>s.ph='core');more.forEach(s=>s.ph='more');play.forEach(s=>s.ph='play');end.forEach(s=>s.ph='end');
- CORE=core.map(s=>s.id);
+ CORE=core.filter(s=>s.id!=='intro'&&s.id!=='map').map(s=>s.id);
  const hub={id:'hub',ph:'hub',title:'ماذا بعد؟',render(m){
   const mp=mastery();
   m.append(E('h2',{},'أنهيتَ المسار الأساسي 👏'),
