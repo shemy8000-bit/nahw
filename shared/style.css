@@ -138,3 +138,10 @@ ul{margin:.3em 0;padding-inline-start:1.3em}
 .wsgrid .cell.f{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .wsgrid.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .card .wsgrid ~ .msg{margin-top:8px}
+/* ---- القائمة الاختيارية والإتقان ---- */
+.meter{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .6s}
+.small{font-size:.9rem;opacity:.85}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 14px}
+.hubbtn{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;padding:12px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font:inherit;color:inherit;min-height:74px}
+.hubbtn.done{border-color:var(--gold)}.hubbtn small{color:var(--gold);letter-spacing:2px}
+.dot.hubdot{flex:0 0 22px}

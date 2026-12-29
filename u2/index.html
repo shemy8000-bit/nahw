@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوحدة ٢: خصائص الاسم — تعلم مع الشيمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+.hero{background:var(--teal);color:#fff;border-bottom:5px solid var(--gold);padding:20px 14px;text-align:center}
+.hero h1{margin:0;font-size:1.5rem}.hero a{color:#fff}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.les{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft)}
+.les:hover{border-color:var(--gold)}
+.les b{color:var(--teal)}.les small{color:var(--mute)}
+.les .pg{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.les .pg i{display:block;height:100%;background:var(--gold);width:0}
+.mold{border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--sun)}
+.mold b{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="hero"><a href="../" style="text-decoration:none">⌂ الرئيسية</a><h1>الوحدة ٢: خصائص الاسم</h1></div>
+<main>
+<div class="card"><h2>أهداف الوحدة</h2><ol>
+<li>أميّز المذكر من المؤنث، وأعرف علامات التأنيث.</li><li>أفرّق بين المفرد والمثنى والجمع بأنواعه.</li><li>أميّز المعرفة من النكرة.</li><li>أعرف الضمائر: المنفصلة والمتصلة والمستترة.</li><li>أميّز أسماء الإشارة والأسماء الموصولة.</li><li>أفرّق بين المصدر واسم الفاعل واسم المفعول.</li></ol></div>
+<div class="card"><h2>الدروس</h2><div class="lessons" id="ls"></div></div>
+<div class="card"><h2>اختبار الوحدة وشجرتها</h2><p>بعد الدروس الستة: أسئلة من الوحدة كلها، ونص متصل، وشجرة الوحدة التي تتفتّح أغصانها بقدر ما أنجزتَ.</p><div class="lessons"><a class="les" href="test.html"><b>اختبار الوحدة الثانية</b><br><small id="ts">لم تبدأ بعد</small><div class="pg"><i id="tp"></i></div></a></div></div>
+<div class="card"><h2>القوالب التي استقرّت في ذهني</h2><p>ستة قوالب إذا ثبتت في ذهنك سهل أن تضيف إليها كل ما سيأتي:</p>
+<div class="mold"><b>القالب ١: الجنس</b> — مذكر ← «هذا» • مؤنث ← «هذه» وعلاماته: ة • ى • اء</div><div class="mold"><b>القالب ٢: العدد</b> — مفرد (واحد) • مثنى (ـانِ / ـينِ) • جمع سالم (ـونَ / ـاتٌ) • جمع تكسير (يتغيّر المفرد)</div><div class="mold"><b>القالب ٣: التعريف</b> — نكرة (تقبل «أل») • معرفة («أل»، علم، ضمير)</div><div class="mold"><b>القالب ٤: الضمائر</b> — متكلم (أنا، نحنُ) • مخاطب (أنتَ، أنتِ، أنتم) • غائب (هو، هي، هم) • متصل • مستتر</div><div class="mold"><b>القالب ٥: الإشارة والموصول</b> — قريب (هذا) • بعيد (ذلك) • موصول (الذي، التي) يحتاج «صلة»</div><div class="mold"><b>القالب ٦: المشتقات</b> — مصدر (الحدث بلا زمن) • اسم فاعل (من فعل) • اسم مفعول (من وقع عليه الفعل)</div></div>
+</main>
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const L=[['المذكر والمؤنث'],['المفرد والمثنى والجمع'],['المعرفة والنكرة'],['الضمائر'],['أسماء الإشارة والأسماء الموصولة'],['المصدر والمشتقات (مدخل)']];
+const get=k=>{try{return JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null')}catch(e){return null}};
+const u=document.getElementById('ls');
+L.forEach(([t],i)=>{const s=get('u2l'+(i+1));const mast=s&&s.mast?s.mast:0,done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0;
+ const a=document.createElement('a');a.className='les';a.href='l'+(i+1)+'.html';
+ a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(mast)+'٪ · ★ '+AR(stars)+(mast>=70?' · ✓ أُتقن':'')):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+mast+'%"></i></div>';u.append(a)});
+const t=get('u2test');if(t){const d=Object.keys(t.done||{}).length;document.getElementById('ts').textContent='إتقان '+AR(t.mast||0)+'٪';document.getElementById('tp').style.width=(t.mast||0)+'%'}
+</script>
+</body>
+</html>

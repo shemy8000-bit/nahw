@@ -284,7 +284,7 @@ function actDuel(fin){
 
 /* ---- الخطوات ---- */
 const steps=[];
-const stepResult=(id)=>(r)=>{const p=r.max?r.score/r.max:1;const st=p>=.9?3:p>=.6?2:1;if(!(S.stars[id]>=st))S.stars[id]=st;S.done[id]=1;save();unlock();drawDots()};
+const stepResult=(id)=>(r)=>{const p=r.max?r.score/r.max:1;const st=p>=.9?3:p>=.6?2:1;if(!(S.stars[id]>=st))S.stars[id]=st;S.done[id]=1;S.mast=mastery();save();unlock();drawDots()};
 const starsRow=(id)=>E('div',{class:'stars',id:'stars-'+id},'☆☆☆');
 function showStars(id){const e=$('#stars-'+id);if(!e)return;const n=S.stars[id]||0;e.textContent='★'.repeat(n)+'☆'.repeat(3-n)}
 const isKid=w=>w!=='البومة الحكيمة';
@@ -349,12 +349,35 @@ steps.push({id:'tree',title:'شجرتك',render(m,fin){
  m.append(E('h2',{},'شجرة الدرس: '+L.tree.title),E('p',{},'كلما أتقنتَ قسمًا تفتّح غصنه.'));
  const T=E('div',{class:'tree'},E('div',{class:'node root'},sp.root),E('div',{class:'branches'},sp.branches.map((b,i)=>E('div',{class:'branch'},E('div',{class:'node'+lit(i)},b.title),b.leaves.map(l=>E('span',{class:'leaf'+(l.gold?' gold':'')},l.t))))));
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
- m.append(T,E('div',{class:'card'},E('h3',{},'نتيجتك'),E('p',{},`النقاط: ${AR(S.pts)} · أفضل سلسلة صحيحة: ${AR(S.best)} · النجوم: ${AR(tot)}`),
+ m.append(T,E('div',{class:'card'},E('h3',{},'نتيجتك'),E('p',{},`الإتقان: ${AR(mastery())}٪ · النقاط: ${AR(S.pts)} · أفضل سلسلة صحيحة: ${AR(S.best)} · النجوم: ${AR(tot)}`),
   E('div',{class:'row'},L.next?E('a',{class:'btn gold',href:L.next},'الدرس التالي ←'):'',E('a',{class:'btn ghost',href:'../'},'الصفحة الرئيسية'),E('button',{class:'btn ghost',type:'button',onclick:()=>{if(confirm('هل تريد البدء من جديد؟')){S={pts:0,streak:0,best:0,cur:0,stars:{},mist:[],done:{}};save();location.reload()}}},'ابدأ هذا الدرس من جديد'))));fin({score:1,max:1})}});
 
-function drawDots(){const d=$('#dots');d.innerHTML='';steps.forEach((s,i)=>d.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(i===S.cur?' cur':''),title:s.title,'aria-label':s.title,onclick:()=>go(i)})))}
+
+/* ---- ترتيب المسار: أساسي ← اختياري (تدرّب أكثر / العب) ← ختام ---- */
+let CORE=[];
+const mastery=()=>CORE.length?Math.round(CORE.reduce((a,id)=>a+(S.stars[id]||0),0)/(CORE.length*3)*100):0;
+const idxOf=id=>steps.findIndex(s=>s.id===id);
+(()=>{
+ const isMore=s=>/^(x|a)\d+$/.test(s.id)||s.id==='final',isPlay=s=>/^(speed|race|box|duel|wsearch|mem)$/.test(s.id),isEnd=s=>s.id==='review'||s.id==='tree';
+ const core=steps.filter(s=>!isMore(s)&&!isPlay(s)&&!isEnd(s)),more=steps.filter(isMore),play=steps.filter(isPlay),end=steps.filter(isEnd);
+ core.forEach(s=>s.ph='core');more.forEach(s=>s.ph='more');play.forEach(s=>s.ph='play');end.forEach(s=>s.ph='end');
+ CORE=core.map(s=>s.id);
+ const hub={id:'hub',ph:'hub',title:'ماذا بعد؟',render(m){
+  const mp=mastery();
+  m.append(E('h2',{},'أنهيتَ المسار الأساسي 👏'),
+   E('div',{class:'card'},E('b',{},'إتقانك للدرس: '+AR(mp)+'٪'),E('div',{class:'meter'},E('i',{style:'width:'+mp+'%'})),
+    E('p',{class:'small'},mp>=70?'✓ أتقنتَ الدرس! يمكنك الانتقال، أو العب لتزداد نجومك.':'تتقدّم بجمع النجوم، فلا يلزمك إكمال كل شيء. اجمع ٧٠٪ لتُتقن الدرس، وارجع إلى الخطوات التي نجومها قليلة في الأعلى.')));
+  const grp=(t,list)=>{if(!list.length)return;m.append(E('h3',{},t));const g=E('div',{class:'hubgrid'});list.forEach(s=>{const n=S.stars[s.id]||0;g.append(E('button',{class:'hubbtn'+(S.done[s.id]?' done':''),type:'button',onclick:()=>go(idxOf(s.id))},E('b',{},s.title),E('small',{},'★'.repeat(n)+'☆'.repeat(3-n))))});m.append(g)};
+  grp('🧩 تدرّب أكثر (اختياري)',more);grp('🎮 العب (اختياري)',play);
+  m.append(E('div',{class:'row'},E('button',{class:'btn gold',type:'button',onclick:()=>go(idxOf('review'))},'أنهِ الدرس ←')))}};
+ steps.length=0;steps.push(...core,...((more.length||play.length)?[hub]:[]),...more,...play,...end);
+})();
+const hubIdx=()=>idxOf('hub');const hasHub=()=>idxOf('hub')>=0;
+const nextIdx=i=>{const s=steps[i];if(s.ph==='more'||s.ph==='play'){const n=steps[i+1];return n&&n.ph===s.ph?i+1:hubIdx()}if(s.ph==='hub')return idxOf('review');return i+1};
+const prevIdx=i=>{const s=steps[i],p=steps[i-1];if(!p)return 0;if(!hasHub())return i-1;if((s.ph==='more'||s.ph==='play'||s.ph==='end')&&p.ph!==s.ph&&s.id!=='review')return hubIdx();if(s.id==='review')return hubIdx();return i-1};
+function drawDots(){const d=$('#dots');d.innerHTML='';const cur=steps[S.cur]||steps[0];steps.forEach((s,i)=>{if(s.ph==='more'||s.ph==='play')return;const on=s.id===cur.id||(s.id==='hub'&&(cur.ph==='more'||cur.ph==='play'));d.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(on?' cur':'')+(s.ph==='hub'?' hubdot':''),title:s.title,'aria-label':s.title,onclick:()=>go(i)}))})}
 function unlock(){$('#next').disabled=S.cur>=steps.length-1}
-function go(i){clearInterval(window._tm);S.cur=i;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);steps[i].render(m,stepResult(steps[i].id));drawDots();$('#prev').disabled=i===0;$('#next').textContent=i===steps.length-1?'انتهى':'التالي';unlock()}
-$('#prev').onclick=()=>S.cur>0&&go(S.cur-1);
-$('#next').onclick=()=>S.cur<steps.length-1&&go(S.cur+1);
+function go(i){clearInterval(window._tm);S.cur=i;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);const s=steps[i];s.render(m,stepResult(s.id));drawDots();$('#prev').disabled=i===0;const last=(s.ph==='more'||s.ph==='play')&&!(steps[i+1]&&steps[i+1].ph===s.ph);$('#next').textContent=i===steps.length-1?'انتهى':last?'العودة للقائمة':'التالي';unlock()}
+$('#prev').onclick=()=>S.cur>0&&go(prevIdx(S.cur));
+$('#next').onclick=()=>S.cur<steps.length-1&&go(nextIdx(S.cur));
 hud();go(Math.min(S.cur||0,steps.length-1));

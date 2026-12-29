@@ -37,10 +37,10 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const L=[['الكلمة والكلام (الجملة)',24],['أقسام الكلمة: اسم وفعل وحرف',24],['كيف أعرف نوع الكلمة؟',24],['الجملة الفعلية والاسمية',24],['أنواع الفعل: ماضٍ ومضارع وأمر',25]];
 const get=k=>{try{return JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null')}catch(e){return null}};
 const u=document.getElementById('ls');
-L.forEach(([t,total],i)=>{const s=get('u1l'+(i+1));const done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0;
+L.forEach(([t,total],i)=>{const s=get('u1l'+(i+1));const mast=s&&s.mast?s.mast:0,done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0;
  const a=document.createElement('a');a.className='les';a.href='l'+(i+1)+'.html';
- a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('أنجزتَ '+AR(Math.min(done,total))+' من '+AR(total)+' · ★ '+AR(stars)):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+Math.min(100,Math.round(done/total*100))+'%"></i></div>';u.append(a)});
-const t=get('u1test');if(t){const d=Object.keys(t.done||{}).length;document.getElementById('ts').textContent='أنجزتَ '+AR(d)+' خطوة';document.getElementById('tp').style.width=Math.min(100,Math.round(d/20*100))+'%'}
+ a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(mast)+'٪ · ★ '+AR(stars)+(mast>=70?' · ✓ أُتقن':'')):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+mast+'%"></i></div>';u.append(a)});
+const t=get('u1test');if(t){const d=Object.keys(t.done||{}).length;document.getElementById('ts').textContent='إتقان '+AR(t.mast||0)+'٪';document.getElementById('tp').style.width=(t.mast||0)+'%'}
 </script>
 </body>
 </html>
