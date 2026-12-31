@@ -297,7 +297,7 @@ steps.push({id:'intro',title:'البداية',render(m,fin){
  m.append(E('div',{class:'card'},E('b',{},'أهدافك في هذا الدرس:'),E('ul',{},L.goals.map(g=>E('li',{},g)))));
  L.intro.forEach(d=>d.dlg.forEach(([w,t])=>m.append(owl(w,t,isKid(w)))));
  if(L.introBox)m.append(E('div',{class:'idea'},E('h3',{},L.introBox.title),E('div',{class:'rulecard'},L.introBox.rows.map(r=>E('div',{},E('b',{},r[0]+':'),E('span',{},r[1]))))));
- m.append(E('div',{class:'idea'},E('h3',{},'خريطة الدرس'),E('p',{},L.parts.length?L.parts.map(p=>p.title).join(' ← ')+' ← ثم نلعب ونختبر أنفسنا.':(L.introNote||''))));fin({score:1,max:1})}});
+ m.append(E('div',{class:'idea'},E('h3',{},'خريطة الدرس'),E('p',{},L.parts.length?L.parts.map(p=>p.title).join(' ← ')+' ← ثم نلعب ونختبر أنفسنا.':(L.introNote||'')),L.badge?E('p',{class:'lvlnote'},'ℹ️ '+L.badge):null));fin({score:1,max:1})}});
 L.parts.forEach((p,i)=>{const id='p'+(i+1);steps.push({id,title:p.title,render(m){
  m.append(E('h2',{},p.title));
  m.append(E('div',{class:'idea'},E('h3',{},'💡 الفكرة في دقيقة'),E('p',{},p.idea),VIDEO[id]?E('div',{class:'video'},E('iframe',{class:(VIDEO[id].v?'short':''),src:(VIDEO[id].src||VIDEO[id]),allow:'accelerometer; encrypted-media; picture-in-picture',allowfullscreen:'',title:'الفكرة في دقيقة'})):E('div',{class:'video'},'🎬 هنا يُوضع فيديو قصير للفكرة (يُضاف لاحقًا)')));

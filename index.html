@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تعلم مع الشيمي — برنامج تأسيس النحو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,16 +32,19 @@
 <div class="lessons" id="u1"></div></div>
 <div class="unit open"><h2>الوحدة ٢: خصائص الاسم</h2><p><a href="u2/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ستة دروس: المذكر والمؤنث، المفرد والمثنى والجمع، المعرفة والنكرة، الضمائر، الإشارة والموصول، المصدر والمشتقات.</p>
 <div class="lessons" id="u2"></div></div>
+<div class="unit open"><h2>الوحدة ٣: مدخل الإعراب</h2><p><a href="u3/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ثمانية دروس: المعرب والمبني، الرفع والنصب والجر والجزم، حروف الجر، الإضافة، العلامات الفرعية، التقدير، المحل، الممنوع من الصرف.</p>
+<div class="lessons" id="u3"></div></div>
 <div class="unit"><h2>تجربة: درس الضمائر</h2><p>النموذج الأول الذي بنينا عليه بقية الدروس.</p><div class="lessons"><a class="les" href="pronouns/"><b>الضمائر</b><br><small>تجريبي</small></a></div></div>
-<div class="unit soon"><h2>الوحدات التالية</h2><p>الوحدة ٣: مدخل الإعراب • الوحدة ٤: الجملة الاسمية • الوحدة ٥: الفعل وإعرابه والفاعل والمفعول • ثم المنصوبات الأخرى، فالتوابع، فالأساليب، فاحتراف الإعراب. (قريبًا)</p></div>
+<div class="unit soon"><h2>الوحدات التالية</h2><p>الوحدة ٤: الجملة الاسمية • الوحدة ٥: الفعل وإعرابه والفاعل والمفعول • ثم المنصوبات الأخرى، فالتوابع، فالأساليب، فاحتراف الإعراب. (قريبًا)</p></div>
 </main>
 <script>
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const mk=(id,pre,list)=>{const u=document.getElementById(id);list.forEach((t,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('shemy_'+pre+'l'+(i+1)+'_v1')||'null')}catch(e){}
  const done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0,m=s&&s.mast?s.mast:0;
- const a=document.createElement('a');a.className='les';a.href=(pre==='u1'?'u1/':'u2/')+'l'+(i+1)+'.html';
+ const a=document.createElement('a');a.className='les';a.href=pre+'/l'+(i+1)+'.html';
  a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(m)+'٪ · ★ '+AR(stars)):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+m+'%"></i></div>';u.append(a)})};
 mk('u1','u1',['الكلمة والكلام (الجملة)','أقسام الكلمة: اسم وفعل وحرف','كيف أعرف نوع الكلمة؟','الجملة الفعلية والاسمية','أنواع الفعل: ماضٍ ومضارع وأمر']);
+mk('u3','u3',['ما الإعراب؟ المعرب والمبني','الرفع والنصب والجر والجزم','حروف الجر والاسم المجرور','الإضافة: المضاف والمضاف إليه','العلامات الفرعية (متوسط فما فوق)','الإعراب التقديري (متوسط فما فوق)','الإعراب المحلي (متوسط فما فوق)','الممنوع من الصرف (متقدم)']);
 mk('u2','u2',['المذكر والمؤنث','المفرد والمثنى والجمع','المعرفة والنكرة','الضمائر','أسماء الإشارة والأسماء الموصولة','المصدر والمشتقات (مدخل)']);
 try{const t=JSON.parse(localStorage.getItem('shemy_total_v1')||'{"pts":0}');document.getElementById('tp').textContent='★ '+AR(t.pts)+' نقطة'}catch(e){}
 </script>
