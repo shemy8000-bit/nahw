@@ -145,3 +145,13 @@ ul{margin:.3em 0;padding-inline-start:1.3em}
 .hubbtn{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;padding:12px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font:inherit;color:inherit;min-height:74px}
 .hubbtn.done{border-color:var(--gold)}.hubbtn small{color:var(--gold);letter-spacing:2px}
 .dot.hubdot{flex:0 0 22px}
+
+/* ---- المسارات ---- */
+.setbtn{cursor:pointer;font:inherit;border:0}
+.plusbtn{position:fixed;left:0;top:42%;z-index:30;writing-mode:vertical-rl;background:var(--gold);color:#3a2d00;border:0;border-radius:0 12px 12px 0;padding:12px 6px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0003;opacity:.92}
+.plusbtn.on{background:var(--teal);color:#fff}
+.ovl{position:fixed;inset:0;background:#000a;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+.sheet{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.tcards{display:grid;gap:10px;margin:10px 0}
+.tcard{display:flex;flex-direction:column;gap:4px;text-align:right;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;cursor:pointer}
+.tcard.on{border-color:var(--gold);background:var(--sun)}.tcard span{font-size:.92rem;opacity:.85}

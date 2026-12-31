@@ -6,8 +6,20 @@ const norm=s=>s.replace(/[\u064B-\u0652\u0640\s«»،.؟:ـ-]/g,'').replace(/[أ
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const L=window.LESSON;const VIDEO=L.video||{};
 const KEY='shemy_'+L.key+'_v1',TOT='shemy_total_v1';
-let S={pts:0,streak:0,best:0,cur:0,stars:{},mist:[],done:{}};
+let S={pts:0,streak:0,best:0,cur:0,curId:'',plus:false,stars:{},mist:[],done:{}};
 try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&t.done)S=Object.assign(S,t,{streak:0})}catch(e){}
+/* ---- المسارات: الأساس / الإتقان ---- */
+const TRK='shemy_track_v1';let TR=null;try{TR=localStorage.getItem(TRK)}catch(e){}
+const isDeep=()=>TR==='deep'||!!S.plus;
+const lessonDone=k=>{try{const s=JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null');return !!(s&&Object.keys(s.done||{}).length)}catch(e){return false}};
+const reqOk=x=>!x||!x.req||x.req.every(k=>k===L.key||lessonDone(k));
+const vis=x=>!!x&&(!x.deep||isDeep())&&reqOk(x);
+const LISTS=['compare','extras','acts','test'];
+L.hasDeep=!!(L.star||(L.compare||[]).length>3||(L.parts||[]).some(p=>p.pre)||(L.parts||[]).some(p=>p.star||p.deep)||LISTS.some(k=>(L[k]||[]).some(x=>x&&x.deep))||((L.final&&L.final.acts)||[]).some(x=>x&&x.deep));
+LISTS.forEach(k=>{if(L[k])L[k]=L[k].filter(vis)});
+if(L.final&&L.final.acts)L.final.acts=L.final.acts.filter(vis);
+L.parts=(L.parts||[]).filter(vis).map(p=>(isDeep()||!p.pre)?p:Object.assign({},p,{pre:null}));
+if(!isDeep()&&L.compare)L.compare=L.compare.slice(0,3);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const addTotal=n=>{try{const t=JSON.parse(localStorage.getItem(TOT)||'{"pts":0}');t.pts+=n;localStorage.setItem(TOT,JSON.stringify(t))}catch(e){}};
 const hud=()=>{$('#pts').textContent='★ '+AR(S.pts)+' نقطة';$('#streak').textContent='🔥 '+AR(S.streak)};
@@ -311,12 +323,12 @@ L.parts.forEach((p,i)=>{const id='p'+(i+1);steps.push({id,title:p.title,render(m
   m.append(E('div',{class:'q'},E('b',{},'النشاط الثاني:')))}
  else m.append(E('div',{class:'q'},E('b',{},'٣) جرّب بنفسك:')));
  m.append(p.tap?actTap(p.tap.q,p.tap.text,p.tap.min,f):actChoose(p.choose.items,f,p.choose.q));
- if(p.star)m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},p.star)));
+ if(p.star&&isDeep())m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},p.star)));
  m.append(starsRow(id));showStars(id)}})});
 if(L.parts.length)steps.push({id:'map',title:'خريطة الدرس',render(m,fin){
  m.append(E('h2',{},'خريطة الدرس'),E('p',{},'المس أي صندوق لتراه يتفتّح. هذه صورة ما تعلّمتَه:'));
  const g=E('div',{class:'mapgrid'});L.parts.forEach(p=>{const bx=E('div',{class:'mapbox',role:'button',tabindex:'0'},E('h4',{},p.title),E('div',{class:'ar',hidden:''},plain(p.card[0][1]),E('br'),E('small',{},plain(p.card[1][1]))));bx.onclick=()=>{bx.lastChild.hidden=!bx.lastChild.hidden};g.append(bx)});
- m.append(g);if(L.star)m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},L.star)));
+ m.append(g);if(L.star&&isDeep())m.append(E('div',{class:'idea star'},E('span',{class:'badge'},'★ للمتقدمين'),E('p',{},L.star)));
  m.append(E('h3',{},'بطاقات المراجعة (المس البطاقة لتقلبها)'),actFlip(L.parts.map(p=>[p.title,plain(p.card[0][1])])));fin({score:1,max:1})}});
 (L.compare||[]).forEach((x,i)=>simple('c'+(i+1),x.title,(m,f)=>{m.append(renderX(x,f,1))}));
 (L.extras||[]).forEach((e,i)=>simple('x'+(i+1),e.title,(m,f)=>{
@@ -377,7 +389,17 @@ const nextIdx=i=>{const s=steps[i];if(s.ph==='more'||s.ph==='play'){const n=step
 const prevIdx=i=>{const s=steps[i],p=steps[i-1];if(!p)return 0;if(!hasHub())return i-1;if((s.ph==='more'||s.ph==='play'||s.ph==='end')&&p.ph!==s.ph&&s.id!=='review')return hubIdx();if(s.id==='review')return hubIdx();return i-1};
 function drawDots(){const d=$('#dots');d.innerHTML='';const cur=steps[S.cur]||steps[0];steps.forEach((s,i)=>{if(s.ph==='more'||s.ph==='play')return;const on=s.id===cur.id||(s.id==='hub'&&(cur.ph==='more'||cur.ph==='play'));d.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(on?' cur':'')+(s.ph==='hub'?' hubdot':''),title:s.title,'aria-label':s.title,onclick:()=>go(i)}))})}
 function unlock(){$('#next').disabled=S.cur>=steps.length-1}
-function go(i){clearInterval(window._tm);S.cur=i;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);const s=steps[i];s.render(m,stepResult(s.id));drawDots();$('#prev').disabled=i===0;const last=(s.ph==='more'||s.ph==='play')&&!(steps[i+1]&&steps[i+1].ph===s.ph);$('#next').textContent=i===steps.length-1?'انتهى':last?'العودة للقائمة':'التالي';unlock()}
+function go(i){clearInterval(window._tm);S.cur=i;S.curId=steps[i].id;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);const s=steps[i];s.render(m,stepResult(s.id));drawDots();$('#prev').disabled=i===0;const last=(s.ph==='more'||s.ph==='play')&&!(steps[i+1]&&steps[i+1].ph===s.ph);$('#next').textContent=i===steps.length-1?'انتهى':last?'العودة للقائمة':'التالي';unlock()}
 $('#prev').onclick=()=>S.cur>0&&go(prevIdx(S.cur));
 $('#next').onclick=()=>S.cur<steps.length-1&&go(nextIdx(S.cur));
-hud();go(Math.min(S.cur||0,steps.length-1));
+/* ---- واجهة المسار: زر «+ إتقان» وإعدادات المسار وشاشة الاختيار ---- */
+const TRN={base:'الأساس',deep:'الإتقان'};
+function sheet(title,...c){const o=E('div',{class:'ovl',role:'dialog','aria-modal':'true'},E('div',{class:'sheet'},E('h2',{},title),...c));document.body.append(o);return o}
+function chooseTrack(v){try{localStorage.setItem(TRK,v)}catch(e){}S.plus=false;save();location.reload()}
+function trackCards(cur){return E('div',{class:'tcards'},[['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة. مناسب لمن يبدأ.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق في كل درس.']].map(([v,t,d])=>E('button',{class:'tcard'+(cur===v?' on':''),type:'button',onclick:()=>chooseTrack(v)},E('b',{},t),E('span',{},d))))}
+const trackNote=E('p',{class:'small'},'الاختيار للمستوى فقط، لا نطلب منك أي بيانات شخصية. تقدّمك محفوظ، ويمكنك التبديل بين المسارين في أي وقت.');
+if(!TR)sheet('اختر مسارك',E('p',{},'نفس الدروس بمستويين. ابدأ بما يناسبك ويمكنك التغيير لاحقًا.'),trackCards(null),trackNote);
+const setBtn=E('button',{class:'pill setbtn',type:'button',title:'مسار التعلّم',onclick:()=>{const o=sheet('مسارك: '+TRN[TR||'base'],trackCards(TR||'base'),trackNote,E('button',{class:'btn ghost',type:'button',onclick:()=>o.remove()},'إغلاق'))}},'⚙️ '+TRN[TR||'base']);
+$('.top .in > span').append(' ',setBtn);
+if(L.hasDeep&&TR!=='deep'){const pb=E('button',{class:'plusbtn'+(S.plus?' on':''),type:'button',title:S.plus?'إخفاء إضافات الإتقان في هذا الدرس':'إضافات الإتقان في هذا الدرس فقط',onclick:()=>{S.plus=!S.plus;save();location.reload()}},S.plus?'− إتقان':'+ إتقان');document.body.append(pb)}
+hud();go(Math.min((S.curId&&idxOf(S.curId)>=0)?idxOf(S.curId):(S.cur||0),steps.length-1));
