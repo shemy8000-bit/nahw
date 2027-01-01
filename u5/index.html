@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوحدة ٥: الفعل وإعرابه — تعلم مع الشيمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+.hero{background:var(--teal);color:#fff;border-bottom:5px solid var(--gold);padding:20px 14px;text-align:center}
+.hero h1{margin:0;font-size:1.5rem}.hero a{color:#fff}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.les{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft)}
+.les:hover{border-color:var(--gold)}
+.les b{color:var(--teal)}.les small{color:var(--mute)}
+.les .pg{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.les .pg i{display:block;height:100%;background:var(--gold);width:0}
+.mold{border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--sun)}
+.mold b{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="hero"><a href="../" style="text-decoration:none">⌂ الرئيسية</a><h1>الوحدة ٥: الفعل وإعرابه</h1></div>
+<main>
+<div class="card"><h2>أهداف الوحدة</h2><ol><li>أعرف علامات بناء الماضي وفعل الأمر.</li><li>أُعرب المضارع رفعًا ونصبًا وجزمًا.</li><li>أعرف أدوات النصب وأدوات الجزم.</li><li>أعرف الأفعال الخمسة ورفعها بثبوت النون ونصبها وجزمها بحذفها.</li><li>أعرف المضارع المعتل الآخر وعلاماته المقدّرة.</li></ol></div>
+<div class="card"><h2>الدروس</h2><div class="lessons" id="ls"></div></div>
+<div class="card"><h2>اختبار الوحدة وشجرتها</h2><p>بعد الدروس الأربعة: أسئلة من الوحدة كلها، ونص متصل، وشجرة الوحدة التي تتفتّح أغصانها بقدر ما أنجزتَ.</p><div class="lessons"><a class="les" href="test.html"><b>اختبار الوحدة الخامسة</b><br><small id="ts">لم تبدأ بعد</small><div class="pg"><i id="tp"></i></div></a></div></div>
+<div class="card"><h2>القوالب التي استقرّت في ذهني</h2><p>أربعة قوالب إذا ثبتت في ذهنك سهل أن تضيف إليها كل ما سيأتي:</p><div class="mold"><b>القالب ١: الماضي والأمر</b> — الماضي: فتح أو سكون أو ضم بحسب ما اتصل به • الأمر: سكون أو حذف نون أو حذف حرف علة</div><div class="mold"><b>القالب ٢: المضارع</b> — مرفوع بالضمة • منصوب بالفتحة بعد أن ولن وكي • مجزوم بالسكون بعد لم ولا الناهية</div><div class="mold"><b>القالب ٣: الأفعال الخمسة</b> — الرفع بثبوت النون • النصب والجزم بحذفها</div><div class="mold"><b>القالب ٤: المعتل</b> — ألف: حركة مقدّرة للتعذّر • واو وياء: ضمة مقدّرة للثقل وفتحة ظاهرة • الجزم بحذف حرف العلة</div></div>
+</main>
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const L=[['بناء الماضي والأمر'],['المضارع: رفعه ونصبه وجزمه'],['الأفعال الخمسة'],['الفعل المعتل وعلاماته المقدّرة (متقدم)']];
+const get=k=>{try{return JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null')}catch(e){return null}};
+const u=document.getElementById('ls');
+L.forEach(([t],i)=>{const s=get('u5l'+(i+1));const mast=s&&s.mast?s.mast:0,done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0;
+ const a=document.createElement('a');a.className='les';a.href='l'+(i+1)+'.html';
+ a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(mast)+'٪ · ★ '+AR(stars)+(mast>=70?' · ✓ أُتقن':'')):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+mast+'%"></i></div>';u.append(a)});
+const t=get('u5test');if(t){const d=Object.keys(t.done||{}).length;document.getElementById('ts').textContent='إتقان '+AR(t.mast||0)+'٪';document.getElementById('tp').style.width=(t.mast||0)+'%'}
+</script>
+</body>
+</html>
