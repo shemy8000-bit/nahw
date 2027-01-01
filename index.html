@@ -17,37 +17,56 @@
 .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
 .les{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft)}
 .les:hover{border-color:var(--gold)}
-.les b{color:var(--teal)}@media (prefers-color-scheme:dark){.les b{color:#7fd0dc}}
+.les b{color:var(--teal)}@media (prefers-color-scheme:dark){.les b{color:#b48cf0}}
 .les .pg{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
 .les .pg i{display:block;height:100%;background:var(--gold);width:0}
 .les small{color:var(--mute)}
+.unit>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.unit>summary::-webkit-details-marker{display:none}
+.unit>summary h2{flex:1 1 200px;margin:0}
+.unit>summary::before{content:"◂";color:var(--gold);font-size:1.3rem;transition:transform .2s}
+.unit[open]>summary::before{transform:rotate(-90deg)}
+.unit[open]{border-color:var(--gold)}
+.uprog{font-size:.9rem;color:var(--mute);background:var(--soft);border-radius:10px;padding:2px 10px}
+.uprog.go{background:var(--sun);color:var(--ink)}
+.trk{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:14px 0}
+.trk h2{margin:0 0 4px}
+.trk .now{font-size:.95rem;color:var(--mute)}
+.trk .tcards{margin-top:8px}
 .soon{opacity:.6}
 .tot{display:flex;gap:10px;justify-content:center;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="hero"><h1>تعلم مع الشيمي</h1><p>برنامج تأسيس النحو: من الفرق بين الكلمة والكلام إلى احتراف الإعراب</p><div class="tot"><span class="pill" id="tp">★ ٠ نقطة</span></div></div>
+<div class="hero"><img class="bayan" src="assets/bayan/fly2.webp" alt="بيان"><h1>أهلًا! أنا بيان</h1><p>سأرافقك في برنامج «تعلم مع الشيمي»</p><p>برنامج تأسيس النحو: من الفرق بين الكلمة والكلام إلى احتراف الإعراب</p><div class="tot"><span class="pill" id="tp">★ ٠ نقطة</span></div></div>
 <main>
-<div class="unit open"><h2>الوحدة ١: الكلمة والكلام</h2><p><a href="u1/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>خمسة دروس تضع الأساس: الكلمة والجملة، أقسام الكلمة، علاماتها، أنواع الجمل، وأنواع الفعل.</p>
-<div class="lessons" id="u1"></div></div>
-<div class="unit open"><h2>الوحدة ٢: خصائص الاسم</h2><p><a href="u2/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ستة دروس: المذكر والمؤنث، المفرد والمثنى والجمع، المعرفة والنكرة، الضمائر، الإشارة والموصول، المصدر والمشتقات.</p>
-<div class="lessons" id="u2"></div></div>
-<div class="unit open"><h2>الوحدة ٣: مدخل الإعراب</h2><p><a href="u3/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ثمانية دروس: المعرب والمبني، الرفع والنصب والجر والجزم، حروف الجر، الإضافة، العلامات الفرعية، التقدير، المحل، الممنوع من الصرف.</p>
-<div class="lessons" id="u3"></div></div>
-<div class="unit open"><h2>الوحدة ٤: الجملة الاسمية</h2><p><a href="u4/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: المبتدأ والخبر، أنواع الخبر، تقديم الخبر وتعدّده، كان وأخواتها، إنَّ وأخواتها، كاد وما العاملة، لا النافية للجنس.</p>
-<div class="lessons" id="u4"></div></div>
-<div class="unit open"><h2>الوحدة ٥: الفعل وإعرابه</h2><p><a href="u5/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>أربعة دروس: بناء الماضي والأمر، المضارع رفعًا ونصبًا وجزمًا، الأفعال الخمسة، الفعل المعتل.</p>
-<div class="lessons" id="u5"></div></div>
-<div class="unit open"><h2>الوحدة ٥ (ب): الفاعل والمفعول به</h2><p><a href="u5b/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: الفاعل، تأنيث الفعل وتذكيره، اللازم والمتعدي، المفعول به، ترتيب الجملة، المبني للمجهول، المتعدي لمفعولين.</p>
-<div class="lessons" id="u5b"></div></div>
+<section class="trk" id="trk"><h2>اختر مسارك</h2><p>نفس الدروس بمستويين. اختر ما يناسبك الآن، ويمكنك تغييره متى شئت وتقدّمك محفوظ. <small>(اختيار مؤقت في هذا المتصفح، وسيُربط بحسابك عند إضافة تسجيل الدخول.)</small></p><div class="tcards" id="tc"></div><p class="now" id="now"></p></section>
+<details class="unit" id="d_u1"><summary><h2>الوحدة ١: الكلمة والكلام</h2><span class="uprog" id="p_u1"></span></summary><p><a href="u1/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>خمسة دروس تضع الأساس: الكلمة والجملة، أقسام الكلمة، علاماتها، أنواع الجمل، وأنواع الفعل.</p>
+<div class="lessons" id="u1"></div></details>
+<details class="unit" id="d_u2"><summary><h2>الوحدة ٢: خصائص الاسم</h2><span class="uprog" id="p_u2"></span></summary><p><a href="u2/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ستة دروس: المذكر والمؤنث، المفرد والمثنى والجمع، المعرفة والنكرة، الضمائر، الإشارة والموصول، المصدر والمشتقات.</p>
+<div class="lessons" id="u2"></div></details>
+<details class="unit" id="d_u3"><summary><h2>الوحدة ٣: مدخل الإعراب</h2><span class="uprog" id="p_u3"></span></summary><p><a href="u3/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ثمانية دروس: المعرب والمبني، الرفع والنصب والجر والجزم، حروف الجر، الإضافة، العلامات الفرعية، التقدير، المحل، الممنوع من الصرف.</p>
+<div class="lessons" id="u3"></div></details>
+<details class="unit" id="d_u4"><summary><h2>الوحدة ٤: الجملة الاسمية</h2><span class="uprog" id="p_u4"></span></summary><p><a href="u4/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: المبتدأ والخبر، أنواع الخبر، تقديم الخبر وتعدّده، كان وأخواتها، إنَّ وأخواتها، كاد وما العاملة، لا النافية للجنس.</p>
+<div class="lessons" id="u4"></div></details>
+<details class="unit" id="d_u5"><summary><h2>الوحدة ٥: الفعل وإعرابه</h2><span class="uprog" id="p_u5"></span></summary><p><a href="u5/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>أربعة دروس: بناء الماضي والأمر، المضارع رفعًا ونصبًا وجزمًا، الأفعال الخمسة، الفعل المعتل.</p>
+<div class="lessons" id="u5"></div></details>
+<details class="unit" id="d_u5b"><summary><h2>الوحدة ٥ (ب): الفاعل والمفعول به</h2><span class="uprog" id="p_u5b"></span></summary><p><a href="u5b/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: الفاعل، تأنيث الفعل وتذكيره، اللازم والمتعدي، المفعول به، ترتيب الجملة، المبني للمجهول، المتعدي لمفعولين.</p>
+<div class="lessons" id="u5b"></div></details>
 <div class="unit"><h2>تجربة: درس الضمائر</h2><p>النموذج الأول الذي بنينا عليه بقية الدروس.</p><div class="lessons"><a class="les" href="pronouns/"><b>الضمائر</b><br><small>تجريبي</small></a></div></div>
 <div class="unit soon"><h2>الوحدات التالية</h2><p>المنصوبات الأخرى، فالتوابع، فالأساليب، فاحتراف الإعراب. (قريبًا)</p></div>
 </main>
 <script>
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const mk=(id,pre,list)=>{const u=document.getElementById(id);list.forEach((t,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('shemy_'+pre+'l'+(i+1)+'_v1')||'null')}catch(e){}
+const TRK='shemy_track_v1';
+const drawTrk=()=>{let cur=null;try{cur=localStorage.getItem(TRK)}catch(e){}const tc=document.getElementById('tc');tc.innerHTML='';
+ [['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة. مناسب لمن يبدأ.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق في كل درس.']].forEach(([v,t,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(cur===v?' on':'');b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';b.onclick=()=>{try{localStorage.setItem(TRK,v)}catch(e){}drawTrk()};tc.append(b)});
+ document.getElementById('now').textContent=cur?('مسارك الحالي: '+(cur==='deep'?'الإتقان':'الأساس')+'.'):'لم تختر بعد؛ سنبدأ بمسار الأساس حتى تختار.'};
+drawTrk();
+const UP={};
+const mk=(id,pre,list)=>{UP[id]={n:list.length,st:0,ok:0};const u=document.getElementById(id);list.forEach((t,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('shemy_'+pre+'l'+(i+1)+'_v1')||'null')}catch(e){}
  const done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0,m=s&&s.mast?s.mast:0;
- const a=document.createElement('a');a.className='les';a.href=pre+'/l'+(i+1)+'.html';
+ if(done)UP[id].st++;if(m>=70)UP[id].ok++;const a=document.createElement('a');a.className='les';a.href=pre+'/l'+(i+1)+'.html';
  a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(m)+'٪ · ★ '+AR(stars)):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+m+'%"></i></div>';u.append(a)})};
 mk('u1','u1',['الكلمة والكلام (الجملة)','أقسام الكلمة: اسم وفعل وحرف','كيف أعرف نوع الكلمة؟','الجملة الفعلية والاسمية','أنواع الفعل: ماضٍ ومضارع وأمر']);
 mk('u3','u3',['ما الإعراب؟ المعرب والمبني','الرفع والنصب والجر والجزم','حروف الجر والاسم المجرور','الإضافة: المضاف والمضاف إليه','العلامات الفرعية (متوسط فما فوق)','الإعراب التقديري (متوسط فما فوق)','الإعراب المحلي (متوسط فما فوق)','الممنوع من الصرف (متقدم)']);
@@ -55,6 +74,8 @@ mk('u4','u4',['المبتدأ والخبر إعرابًا','أنواع الخب�
 mk('u5','u5',['بناء الماضي والأمر','المضارع: رفعه ونصبه وجزمه','الأفعال الخمسة','الفعل المعتل وعلاماته المقدّرة (متقدم)']);
 mk('u5b','u5b',['الفاعل','تأنيث الفعل وتذكيره','الفعل اللازم والمتعدي','المفعول به','تقديم الفاعل وتقديم المفعول به (متوسط فما فوق)','المبني للمجهول ونائب الفاعل (متوسط فما فوق)','الفعل المتعدي لمفعولين (متوسط فما فوق)']);
 mk('u2','u2',['المذكر والمؤنث','المفرد والمثنى والجمع','المعرفة والنكرة','الضمائر','أسماء الإشارة والأسماء الموصولة','المصدر والمشتقات (مدخل)']);
+
+let opened=false;Object.keys(UP).forEach(id=>{const u=UP[id],d=document.getElementById('d_'+id),p=document.getElementById('p_'+id);if(!d)return;p.textContent=u.ok+' / '+u.n+' دروس متقنة'.replace(/\d+/g,x=>x);p.textContent=AR(u.ok)+' من '+AR(u.n)+' دروس متقنة';if(u.st)p.classList.add('go');if(!opened&&u.ok<u.n){d.open=true;opened=true}});
 try{const t=JSON.parse(localStorage.getItem('shemy_total_v1')||'{"pts":0}');document.getElementById('tp').textContent='★ '+AR(t.pts)+' نقطة'}catch(e){}
 </script>
 </body>
