@@ -32,7 +32,7 @@ const OWL_SVG=(cls='')=>{const T='#2f98a3',D='#1f7480';return `<svg class="art $
 // سلحفاة تنظر إلى اليسار (اتجاه السباق في الصفحة العربية)
 const TURTLE_SVG=(cls='')=>`<svg class="art ${cls}" viewBox="0 0 140 90" aria-hidden="true">`+_E(70,82,50,5,'#0b2f3a','opacity=".18"')+_E(36,68,9,12,'#7fb069')+_E(100,70,9,12,'#7fb069')+_P('M122 66Q134 66 138 76Q126 76 118 72Z','#7fb069')+_P('M18 56Q8 46 14 38Q24 32 34 42Q38 52 30 60Z','#8fc27a')+_C(22,44,2.6,'#12323d')+_L('M14 50Q18 54 24 52','#12323d',2)+_P('M22 66Q20 26 70 22Q120 26 118 66Z','#3f8f5e')+_P('M22 66Q20 26 70 22Q96 24 108 40Q70 40 22 66Z','#4fa872','opacity=".55"')+_L('M50 30L46 50L62 62M86 28L92 48L74 60M46 50L30 58M92 48L112 56M62 62L74 60','#2b6e46',3)+_P('M62 36L80 36L88 48L80 58L62 58L54 48Z','#ffd25e','opacity=".85"')+_E(70,68,52,6,'#e9d08f')+_E(52,76,10,9,'#8fc27a')+_E(86,76,10,9,'#8fc27a')+'</svg>';
 const svgEl=s=>{const d=document.createElement('div');d.innerHTML=s;return d.firstChild};
-const owl=(who,text,kid)=>{const f=E('div',{class:'face'});if(kid)f.append('🧒');else f.append(E('img',{src:'../assets/bayan/talk.webp',alt:'بيان',loading:'lazy'}));return E('div',{class:'owl'+(kid?' kid':'')},f,E('div',{class:'say'},E('b',{},who+': '),text))};
+const owl=(who,text,kid)=>{const f=E('div',{class:'face'});if(kid)f.append('🧒');else{f.append('ب');f.classList.add('bv')}return E('div',{class:'owl'+(kid?' kid':'')},f,E('div',{class:'say'},E('b',{},who+': '),text))};
 
 function actTap(q,text,min,fin){
  const box=E('div',{class:'card'},E('div',{class:'q'},q));const tg=[];
@@ -263,7 +263,7 @@ function actRace(fin){
  const N=8,Q=shuffle(pool()).slice(0,N);let me=0,bot=0,i=0,over=false;
  const box=E('div',{class:'card'},E('div',{class:'q'},'سباق: أجب إجابات صحيحة ليتقدّم بيان قبل أن تصل السلحفاة إلى خط النهاية (٨ أسئلة).'));
  const mk=(art,cls)=>{const l=E('div',{class:'lane '+cls},E('span',{class:'flag'},'🏁'));const r=E('i',{class:'runner'});r.append(svgEl(art));l.append(r);return l};
- const l1=mk('<img class="art" src="../assets/bayan/fly2.webp" alt="بيان">','me'),l2=mk(TURTLE_SVG(),'bot');const area=E('div'),info=E('div',{class:'msg',hidden:''});
+ const l1=mk('<div class="bigemoji">🏃</div>','me'),l2=mk(TURTLE_SVG(),'bot');const area=E('div'),info=E('div',{class:'msg',hidden:''});
  const mv=()=>{const W=l1.clientWidth||300,rw=64;l1.querySelector('.runner').style.right=Math.min(me/N,1)*(W-rw-34)+'px';l2.querySelector('.runner').style.right=Math.min(bot/N,1)*(W-rw-34)+'px'};
  const restart=()=>{over=true;clearInterval(window._tm);const nb=actRace(fin);box.replaceWith(nb)};
  const again=E('button',{class:'btn ghost',type:'button',onclick:restart},'ابدأ من جديد');
@@ -295,7 +295,7 @@ function actDuel(fin){
  box.append(setup,score,area);return box}
 
 /* ---- تشجير الدرس (كما في الكتاب) ---- */
-const BC=['#5b2a9e','#e9a92c','#1aa7c4','#ee4fa0','#1f8a5b','#7a3fd0'];
+const BC=['#0B5563','#C9A227','#2f98a3','#b5543a','#6b5aa8','#3f8f5a'];
 function treeEl(spec,o={}){
  const T=E('div',{class:'tr2'},E('div',{class:'trroot'},spec.root));
  const trunk=E('div',{class:'trunk'});
@@ -401,7 +401,7 @@ const idxOf=id=>steps.findIndex(s=>s.id===id);
  CORE=core.filter(s=>s.id!=='intro'&&s.id!=='map').map(s=>s.id);
  const hub={id:'hub',ph:'hub',title:'ماذا بعد؟',render(m){
   const mp=mastery();
-  m.append(E('img',{class:'bayan',src:'../assets/bayan/party.webp',alt:'بيان يحتفل'}),E('h2',{},'أنهيتَ المسار الأساسي 👏'),
+  m.append(E('div',{class:'bigemoji'},'🎉'),E('h2',{},'أنهيتَ المسار الأساسي 👏'),
    E('div',{class:'card'},E('b',{},'إتقانك للدرس: '+AR(mp)+'٪'),E('div',{class:'meter'},E('i',{style:'width:'+mp+'%'})),
     E('p',{class:'small'},mp>=70?'✓ أتقنتَ الدرس! يمكنك الانتقال، أو العب لتزداد نجومك.':'تتقدّم بجمع النجوم، فلا يلزمك إكمال كل شيء. اجمع ٧٠٪ لتُتقن الدرس، وارجع إلى الخطوات التي نجومها قليلة في الأعلى.')));
   const grp=(t,list)=>{if(!list.length)return;m.append(E('h3',{},t));const g=E('div',{class:'hubgrid'});list.forEach(s=>{const n=S.stars[s.id]||0;g.append(E('button',{class:'hubbtn'+(S.done[s.id]?' done':''),type:'button',onclick:()=>go(idxOf(s.id))},E('b',{},s.title),E('small',{},'★'.repeat(n)+'☆'.repeat(3-n))))});m.append(g)};

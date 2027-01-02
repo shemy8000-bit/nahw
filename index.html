@@ -9,74 +9,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/style.css">
 <style>
-.hero{background:var(--teal);color:#fff;border-bottom:5px solid var(--gold);padding:22px 14px;text-align:center}
-.hero h1{margin:0;font-size:1.6rem}.hero p{margin:.3em 0 0;opacity:.9}
-.unit{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
-.unit.open{border-color:var(--gold)}
-.unit h2{margin:0 0 4px}
-.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
-.les{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft)}
-.les:hover{border-color:var(--gold)}
-.les b{color:var(--teal)}@media (prefers-color-scheme:dark){.les b{color:#b48cf0}}
-.les .pg{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
-.les .pg i{display:block;height:100%;background:var(--gold);width:0}
-.les small{color:var(--mute)}
-.unit>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body{padding-bottom:40px}
+.bar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;border-bottom:4px solid var(--gold)}
+.bar .in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.bar .pill{background:rgba(255,255,255,.16);color:#fff}
+.usel{flex:1;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:6px 12px;font-weight:700;text-align:right;display:flex;justify-content:space-between;align-items:center}
+.umenu{position:absolute;top:100%;inset-inline:0;background:var(--card);color:var(--ink);border:0;border-bottom:4px solid var(--gold);box-shadow:0 14px 28px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+.umenu .w{max-width:520px;margin:0 auto;padding:8px 12px;display:grid;gap:8px}
+.ui{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--soft);font:inherit;text-align:right;color:var(--ink);width:100%}
+.ui b{flex:1}.ui small{color:var(--mute)}
+.ui.on{border-color:var(--gold)}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px}
+.trk{background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:12px 14px;margin:14px 0}
+.trk h2{margin:0 0 2px;font-size:1.15rem}.trk p{margin:.2em 0}.trk .now{font-size:.9rem;color:var(--mute)}
+.unit{margin:14px 0}
+.unit>summary{list-style:none;cursor:pointer;background:var(--teal);color:#fff;border-radius:22px;border-bottom:6px solid #07363f;padding:12px 16px;display:flex;gap:12px;align-items:center}
 .unit>summary::-webkit-details-marker{display:none}
-.unit>summary h2{flex:1 1 200px;margin:0}
-.unit>summary::before{content:"◂";color:var(--gold);font-size:1.3rem;transition:transform .2s}
-.unit[open]>summary::before{transform:rotate(-90deg)}
-.unit[open]{border-color:var(--gold)}
-.uprog{font-size:.9rem;color:var(--mute);background:var(--soft);border-radius:10px;padding:2px 10px}
-.uprog.go{background:var(--sun);color:var(--ink)}
-.trk{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:14px 0}
-.trk h2{margin:0 0 4px}
-.trk .now{font-size:.95rem;color:var(--mute)}
-.trk .tcards{margin-top:8px}
-.soon{opacity:.6}
-.tot{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.unit>summary .t{flex:1}.unit>summary small{opacity:.85;display:block}
+.unit>summary h2{margin:0;font-size:1.15rem;color:#fff}
+.unit>summary .bk{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 10px;text-decoration:none;color:#fff;font-size:1.3rem;line-height:1}
+.unit>summary::after{content:"▾";font-size:1.3rem;color:var(--gold);transition:transform .2s}
+.unit[open]>summary::after{transform:rotate(180deg)}
+.path{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 8px}
+.nd{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;width:150px;transform:translateX(var(--dx));position:relative}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.ring .c{width:66px;height:66px;border-radius:50%;background:var(--soft);color:var(--teal);display:grid;place-items:center;font-size:1.6rem;font-weight:700;border:0}
+@media (prefers-color-scheme:dark){.ring .c{color:#7fd0dc}}
+.nd.st .c{background:var(--teal);color:#fff}
+.nd.ok .c{background:var(--gold);color:#2b2100}
+.nd.cur{margin-top:20px}.nd.cur .c{background:var(--teal);color:#fff;animation:pls 1.6s infinite}
+@keyframes pls{50%{transform:scale(1.07)}}
+.nd .lb{margin-top:8px;font-size:.88rem;font-weight:600;text-align:center;line-height:1.35}
+.nd .lb small{display:block;color:var(--mute);font-weight:400}
+.go{position:absolute;top:-22px;background:var(--card);color:var(--teal);border:2px solid var(--gold);border-radius:12px;padding:0 10px;font-weight:700;font-size:.85rem}
+.go::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--gold);border-bottom:0}
+.nd.tst .c{font-size:1.8rem}
+.extra{text-align:center;margin:18px 0}
+.extra a{color:var(--teal);font-weight:600}
+@media (prefers-color-scheme:dark){.extra a{color:#7fd0dc}}
+.soon{opacity:.65;text-align:center;margin-top:16px}
 </style>
 </head>
 <body>
-<div class="hero"><img class="bayan" src="assets/bayan/fly2.webp" alt="بيان"><h1>أهلًا! أنا بيان</h1><p>سأرافقك في برنامج «تعلم مع الشيمي»</p><p>برنامج تأسيس النحو: من الفرق بين الكلمة والكلام إلى احتراف الإعراب</p><div class="tot"><span class="pill" id="tp">★ ٠ نقطة</span></div></div>
-<main>
-<section class="trk" id="trk"><h2>اختر مسارك</h2><p>نفس الدروس بمستويين. اختر ما يناسبك الآن، ويمكنك تغييره متى شئت وتقدّمك محفوظ. <small>(اختيار مؤقت في هذا المتصفح، وسيُربط بحسابك عند إضافة تسجيل الدخول.)</small></p><div class="tcards" id="tc"></div><p class="now" id="now"></p></section>
-<details class="unit" id="d_u1"><summary><h2>الوحدة ١: الكلمة والكلام</h2><span class="uprog" id="p_u1"></span></summary><p><a href="u1/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>خمسة دروس تضع الأساس: الكلمة والجملة، أقسام الكلمة، علاماتها، أنواع الجمل، وأنواع الفعل.</p>
-<div class="lessons" id="u1"></div></details>
-<details class="unit" id="d_u2"><summary><h2>الوحدة ٢: خصائص الاسم</h2><span class="uprog" id="p_u2"></span></summary><p><a href="u2/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ستة دروس: المذكر والمؤنث، المفرد والمثنى والجمع، المعرفة والنكرة، الضمائر، الإشارة والموصول، المصدر والمشتقات.</p>
-<div class="lessons" id="u2"></div></details>
-<details class="unit" id="d_u3"><summary><h2>الوحدة ٣: مدخل الإعراب</h2><span class="uprog" id="p_u3"></span></summary><p><a href="u3/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>ثمانية دروس: المعرب والمبني، الرفع والنصب والجر والجزم، حروف الجر، الإضافة، العلامات الفرعية، التقدير، المحل، الممنوع من الصرف.</p>
-<div class="lessons" id="u3"></div></details>
-<details class="unit" id="d_u4"><summary><h2>الوحدة ٤: الجملة الاسمية</h2><span class="uprog" id="p_u4"></span></summary><p><a href="u4/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: المبتدأ والخبر، أنواع الخبر، تقديم الخبر وتعدّده، كان وأخواتها، إنَّ وأخواتها، كاد وما العاملة، لا النافية للجنس.</p>
-<div class="lessons" id="u4"></div></details>
-<details class="unit" id="d_u5"><summary><h2>الوحدة ٥: الفعل وإعرابه</h2><span class="uprog" id="p_u5"></span></summary><p><a href="u5/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>أربعة دروس: بناء الماضي والأمر، المضارع رفعًا ونصبًا وجزمًا، الأفعال الخمسة، الفعل المعتل.</p>
-<div class="lessons" id="u5"></div></details>
-<details class="unit" id="d_u5b"><summary><h2>الوحدة ٥ (ب): الفاعل والمفعول به</h2><span class="uprog" id="p_u5b"></span></summary><p><a href="u5b/">صفحة الوحدة: الأهداف واختبار الوحدة والقوالب</a></p><p>سبعة دروس: الفاعل، تأنيث الفعل وتذكيره، اللازم والمتعدي، المفعول به، ترتيب الجملة، المبني للمجهول، المتعدي لمفعولين.</p>
-<div class="lessons" id="u5b"></div></details>
-<div class="unit"><h2>تجربة: درس الضمائر</h2><p>النموذج الأول الذي بنينا عليه بقية الدروس.</p><div class="lessons"><a class="les" href="pronouns/"><b>الضمائر</b><br><small>تجريبي</small></a></div></div>
-<div class="unit soon"><h2>الوحدات التالية</h2><p>المنصوبات الأخرى، فالتوابع، فالأساليب، فاحتراف الإعراب. (قريبًا)</p></div>
+<div class="bar"><div class="in" style="position:relative">
+<button class="usel" id="usel" type="button"><span id="ucur">اختر الوحدة</span><span>▾</span></button>
+<span class="pill" id="tp">★ ٠</span></div>
+<div class="umenu" id="umenu" hidden><div class="w" id="ulist"></div></div></div>
+<main class="wrap">
+<section class="trk"><h2>🎓 تعلم مع الشيمي: تأسيس النحو</h2><p>اختر مسارك (نفس الدروس بمستويين) وتقدّم درسًا درسًا على الطريق.</p><div class="tcards" id="tc"></div><p class="now" id="now"></p></section>
+<div id="units"></div>
+<p class="extra"><a href="pronouns/">تجربة: درس الضمائر (النموذج الأول)</a></p>
+<div class="soon">الوحدات التالية: المنصوبات الأخرى، فالتوابع، فالأساليب، فاحتراف الإعراب. (قريبًا)</div>
 </main>
 <script>
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const U=[
+['u1','الوحدة ١','الكلمة والكلام',['الكلمة والكلام (الجملة)','أقسام الكلمة: اسم وفعل وحرف','كيف أعرف نوع الكلمة؟','الجملة الفعلية والاسمية','أنواع الفعل: ماضٍ ومضارع وأمر']],
+['u2','الوحدة ٢','خصائص الاسم',['المذكر والمؤنث','المفرد والمثنى والجمع','المعرفة والنكرة','الضمائر','أسماء الإشارة والأسماء الموصولة','المصدر والمشتقات (مدخل)']],
+['u3','الوحدة ٣','مدخل الإعراب',['ما الإعراب؟ المعرب والمبني','الرفع والنصب والجر والجزم','حروف الجر والاسم المجرور','الإضافة: المضاف والمضاف إليه','العلامات الفرعية|متوسط فما فوق','الإعراب التقديري|متوسط فما فوق','الإعراب المحلي|متوسط فما فوق','الممنوع من الصرف|متقدم']],
+['u4','الوحدة ٤','الجملة الاسمية',['المبتدأ والخبر إعرابًا','أنواع الخبر: مفرد وجملة وشبه جملة','تقديم الخبر وتعدّده','كان وأخواتها','إنَّ وأخواتها','كاد وأخواتها وما العاملة|متوسط فما فوق','لا النافية للجنس|متقدم']],
+['u5','الوحدة ٥ (أ)','الفعل وإعرابه',['بناء الماضي والأمر','المضارع: رفعه ونصبه وجزمه','الأفعال الخمسة','الفعل المعتل وعلاماته المقدّرة|متقدم']],
+['u5b','الوحدة ٥ (ب)','الفاعل والمفعول به',['الفاعل','تأنيث الفعل وتذكيره','الفعل اللازم والمتعدي','المفعول به','تقديم الفاعل وتقديم المفعول به|متوسط فما فوق','المبني للمجهول ونائب الفاعل|متوسط فما فوق','الفعل المتعدي لمفعولين|متوسط فما فوق']]];
+const get=k=>{try{return JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null')}catch(e){return null}};
 const TRK='shemy_track_v1';
 const drawTrk=()=>{let cur=null;try{cur=localStorage.getItem(TRK)}catch(e){}const tc=document.getElementById('tc');tc.innerHTML='';
- [['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة. مناسب لمن يبدأ.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق في كل درس.']].forEach(([v,t,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(cur===v?' on':'');b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';b.onclick=()=>{try{localStorage.setItem(TRK,v)}catch(e){}drawTrk()};tc.append(b)});
- document.getElementById('now').textContent=cur?('مسارك الحالي: '+(cur==='deep'?'الإتقان':'الأساس')+'.'):'لم تختر بعد؛ سنبدأ بمسار الأساس حتى تختار.'};
+ [['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق.']].forEach(([v,t,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(cur===v?' on':'');b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';b.onclick=()=>{try{localStorage.setItem(TRK,v)}catch(e){}drawTrk()};tc.append(b)});
+ document.getElementById('now').textContent=cur?('مسارك الحالي: '+(cur==='deep'?'الإتقان':'الأساس')+'. (اختيار مؤقت في هذا المتصفح حتى نضيف تسجيل الدخول.)'):'لم تختر بعد؛ سنبدأ بمسار الأساس حتى تختار.'};
 drawTrk();
-const UP={};
-const mk=(id,pre,list)=>{UP[id]={n:list.length,st:0,ok:0};const u=document.getElementById(id);list.forEach((t,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('shemy_'+pre+'l'+(i+1)+'_v1')||'null')}catch(e){}
- const done=s?Object.keys(s.done||{}).length:0,stars=s?Object.values(s.stars||{}).reduce((a,b)=>a+b,0):0,m=s&&s.mast?s.mast:0;
- if(done)UP[id].st++;if(m>=70)UP[id].ok++;const a=document.createElement('a');a.className='les';a.href=pre+'/l'+(i+1)+'.html';
- a.innerHTML='<b>الدرس '+AR(i+1)+': '+t+'</b><br><small>'+(done?('إتقان '+AR(m)+'٪ · ★ '+AR(stars)):'لم تبدأ بعد')+'</small><div class="pg"><i style="width:'+m+'%"></i></div>';u.append(a)})};
-mk('u1','u1',['الكلمة والكلام (الجملة)','أقسام الكلمة: اسم وفعل وحرف','كيف أعرف نوع الكلمة؟','الجملة الفعلية والاسمية','أنواع الفعل: ماضٍ ومضارع وأمر']);
-mk('u3','u3',['ما الإعراب؟ المعرب والمبني','الرفع والنصب والجر والجزم','حروف الجر والاسم المجرور','الإضافة: المضاف والمضاف إليه','العلامات الفرعية (متوسط فما فوق)','الإعراب التقديري (متوسط فما فوق)','الإعراب المحلي (متوسط فما فوق)','الممنوع من الصرف (متقدم)']);
-mk('u4','u4',['المبتدأ والخبر إعرابًا','أنواع الخبر: مفرد وجملة وشبه جملة','تقديم الخبر وتعدّده','كان وأخواتها','إنَّ وأخواتها','كاد وأخواتها وما العاملة (متوسط فما فوق)','لا النافية للجنس (متقدم)']);
-mk('u5','u5',['بناء الماضي والأمر','المضارع: رفعه ونصبه وجزمه','الأفعال الخمسة','الفعل المعتل وعلاماته المقدّرة (متقدم)']);
-mk('u5b','u5b',['الفاعل','تأنيث الفعل وتذكيره','الفعل اللازم والمتعدي','المفعول به','تقديم الفاعل وتقديم المفعول به (متوسط فما فوق)','المبني للمجهول ونائب الفاعل (متوسط فما فوق)','الفعل المتعدي لمفعولين (متوسط فما فوق)']);
-mk('u2','u2',['المذكر والمؤنث','المفرد والمثنى والجمع','المعرفة والنكرة','الضمائر','أسماء الإشارة والأسماء الموصولة','المصدر والمشتقات (مدخل)']);
-
-let opened=false;Object.keys(UP).forEach(id=>{const u=UP[id],d=document.getElementById('d_'+id),p=document.getElementById('p_'+id);if(!d)return;p.textContent=u.ok+' / '+u.n+' دروس متقنة'.replace(/\d+/g,x=>x);p.textContent=AR(u.ok)+' من '+AR(u.n)+' دروس متقنة';if(u.st)p.classList.add('go');if(!opened&&u.ok<u.n){d.open=true;opened=true}});
-try{const t=JSON.parse(localStorage.getItem('shemy_total_v1')||'{"pts":0}');document.getElementById('tp').textContent='★ '+AR(t.pts)+' نقطة'}catch(e){}
+const DX=[0,46,70,46,0,-46,-70,-46];
+const host=document.getElementById('units'),menu=document.getElementById('ulist');
+let curUnit=null;const dets=[];
+U.forEach(([id,num,name,ls],ui)=>{
+ const st=ls.map((_,i)=>{const s=get(id+'l'+(i+1));return {m:s&&s.mast?s.mast:0,d:s?Object.keys(s.done||{}).length:0}});
+ const ok=st.filter(x=>x.m>=70).length,ts=get(id+'test'),tm=ts&&ts.mast?ts.mast:0,tok=tm>=70;
+ const first=st.findIndex(x=>x.m<70);
+ const d=document.createElement('details');d.className='unit';d.id='d_'+id;
+ d.innerHTML='<summary><div class="t"><small>'+num+'</small><h2>'+name+'</h2><small>'+AR(ok)+' من '+AR(ls.length)+' دروس متقنة</small></div><a class="bk" href="'+id+'/" title="صفحة الوحدة: الأهداف والقوالب">📒</a></summary>';
+ const p=document.createElement('div');p.className='path';
+ ls.forEach((t,i)=>{const [ti,bd]=t.split('|');const s=st[i];const cls=s.m>=70?'ok':(i===first?'cur':(s.d?'st':''));
+  const a=document.createElement('a');a.className='nd '+cls;a.href=id+'/l'+(i+1)+'.html';a.style.setProperty('--dx',DX[i%8]+'px');
+  a.innerHTML=(cls==='cur'?'<span class="go">ابدأ</span>':'')+'<div class="ring" style="--p:'+s.m+'"><div class="c">'+(s.m>=70?'★':AR(i+1))+'</div></div><div class="lb">'+ti+(bd?'<small>'+bd+'</small>':'')+'</div>';p.append(a)});
+ const a=document.createElement('a');a.className='nd tst '+(tok?'ok':(first<0?'cur':''));a.href=id+'/test.html';a.style.setProperty('--dx',DX[ls.length%8]+'px');
+ a.innerHTML=(first<0&&!tok?'<span class="go">اختبر نفسك</span>':'')+'<div class="ring" style="--p:'+tm+'"><div class="c">🏆</div></div><div class="lb">اختبار الوحدة</div>';p.append(a);
+ d.append(p);host.append(d);dets.push(d);
+ if(curUnit===null&&(first>=0||!tok))curUnit=ui;
+ const b=document.createElement('button');b.type='button';b.className='ui';b.innerHTML='<b>'+num+': '+name+'</b><small>'+AR(ok)+'/'+AR(ls.length)+'</small>';
+ b.onclick=()=>{openU(ui);togg(false);d.scrollIntoView({behavior:'smooth',block:'start'})};menu.append(b);
+ d.addEventListener('toggle',()=>{if(d.open)dets.forEach(o=>{if(o!==d)o.open=false});lab()});
+});
+function lab(){const o=dets.findIndex(d=>d.open);document.getElementById('ucur').textContent=o>=0?(U[o][1]+': '+U[o][2]):'اختر الوحدة';[...menu.children].forEach((b,i)=>b.classList.toggle('on',i===o))}
+function openU(i){dets.forEach((d,k)=>d.open=k===i);lab()}
+function togg(v){document.getElementById('umenu').hidden=!v}
+document.getElementById('usel').onclick=()=>togg(document.getElementById('umenu').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.bar'))togg(false)});
+openU(curUnit===null?U.length-1:curUnit);
+try{const t=JSON.parse(localStorage.getItem('shemy_total_v1')||'{"pts":0}');document.getElementById('tp').textContent='★ '+AR(t.pts)}catch(e){}
 </script>
 </body>
 </html>
