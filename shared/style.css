@@ -8,7 +8,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .in{max-width:860px;margin:0 auto;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .top b{font-size:1.05rem}
 .pill{background:rgba(255,255,255,.16);border-radius:20px;padding:2px 12px;font-size:.9rem;white-space:nowrap}
-.dots{max-width:860px;margin:8px auto 0;padding:0 14px;display:flex;gap:6px;flex-wrap:wrap}
+.dots{max-width:860px;margin:8px auto 0;padding:0 14px;display:flex;gap:10px}
 .dot{flex:1 1 0;height:9px;border-radius:6px;background:var(--line);min-width:18px;border:0;padding:0}
 .dot.done{background:var(--gold)}.dot.cur{background:var(--teal);outline:2px solid var(--gold)}
 main{max-width:860px;margin:0 auto;padding:12px 14px 90px}
@@ -208,3 +208,11 @@ ul{margin:.3em 0;padding-inline-start:1.3em}
 .owl .face.bv{display:flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;border:3px solid var(--gold);border-radius:50%;font-weight:700;font-size:1.7rem;flex:0 0 52px;height:52px;font-family:var(--ar)}
 .bigemoji{font-size:3.2rem;text-align:center;line-height:1.2}
 .top{border-bottom:0}
+
+.dg{flex:var(--n,1) 1 0;min-width:0}
+.dg .drow{display:flex;gap:4px}
+.dg .dot{background:var(--dc);opacity:.45;height:10px;min-width:0}
+.dg .dot.done{opacity:1;background:var(--dc)}
+.dg .dot.cur{opacity:1;background:var(--dc);outline:3px solid #fff;outline-offset:1px}
+.dg small{display:block;font-size:.68rem;color:#fff;text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:2px solid var(--dc);padding-top:1px}
+.dg{min-width:46px}

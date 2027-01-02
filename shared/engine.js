@@ -404,15 +404,17 @@ const idxOf=id=>steps.findIndex(s=>s.id===id);
   m.append(E('div',{class:'bigemoji'},'🎉'),E('h2',{},'أنهيتَ المسار الأساسي 👏'),
    E('div',{class:'card'},E('b',{},'إتقانك للدرس: '+AR(mp)+'٪'),E('div',{class:'meter'},E('i',{style:'width:'+mp+'%'})),
     E('p',{class:'small'},mp>=70?'✓ أتقنتَ الدرس! يمكنك الانتقال، أو العب لتزداد نجومك.':'تتقدّم بجمع النجوم، فلا يلزمك إكمال كل شيء. اجمع ٧٠٪ لتُتقن الدرس، وارجع إلى الخطوات التي نجومها قليلة في الأعلى.')));
-  const grp=(t,list)=>{if(!list.length)return;m.append(E('h3',{},t));const g=E('div',{class:'hubgrid'});list.forEach(s=>{const n=S.stars[s.id]||0;g.append(E('button',{class:'hubbtn'+(S.done[s.id]?' done':''),type:'button',onclick:()=>go(idxOf(s.id))},E('b',{},s.title),E('small',{},'★'.repeat(n)+'☆'.repeat(3-n))))});m.append(g)};
-  grp('🧩 تدرّب أكثر (اختياري)',more);grp('🎮 العب (اختياري)',play);
+  const grp=(t,col,list)=>{if(!list.length)return;m.append(E('h3',{style:'color:'+col},t));const g=E('div',{class:'hubgrid'});list.forEach(s=>{const n=S.stars[s.id]||0;g.append(E('button',{class:'hubbtn'+(S.done[s.id]?' done':''),style:'border-top:6px solid '+col,type:'button',onclick:()=>go(idxOf(s.id))},E('b',{},s.title),E('small',{},'★'.repeat(n)+'☆'.repeat(3-n))))});m.append(g)};
+  grp('🧩 تدريبات إضافية','#2f98a3',more.filter(s=>/^x/.test(s.id)));grp('✍️ أنشطة','#3f8f5a',more.filter(s=>/^a/.test(s.id)));grp('📖 النص الختامي','#C9A227',more.filter(s=>s.id==='final'));grp('🎮 ألعاب','#6b5aa8',play);
   m.append(E('div',{class:'row'},E('button',{class:'btn gold',type:'button',onclick:()=>go(idxOf('review'))},'أنهِ الدرس ←')))}};
  steps.length=0;steps.push(...core,...((more.length||play.length)?[hub]:[]),...more,...play,...end);
 })();
 const hubIdx=()=>idxOf('hub');const hasHub=()=>idxOf('hub')>=0;
 const nextIdx=i=>{const s=steps[i];if(s.ph==='more'||s.ph==='play'){const n=steps[i+1];return n&&n.ph===s.ph?i+1:hubIdx()}if(s.ph==='hub')return idxOf('review');return i+1};
 const prevIdx=i=>{const s=steps[i],p=steps[i-1];if(!p)return 0;if(!hasHub())return i-1;if((s.ph==='more'||s.ph==='play'||s.ph==='end')&&p.ph!==s.ph&&s.id!=='review')return hubIdx();if(s.id==='review')return hubIdx();return i-1};
-function drawDots(){const d=$('#dots');d.innerHTML='';const cur=steps[S.cur]||steps[0];steps.forEach((s,i)=>{if(s.ph==='more'||s.ph==='play')return;const on=s.id===cur.id||(s.id==='hub'&&(cur.ph==='more'||cur.ph==='play'));d.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(on?' cur':'')+(s.ph==='hub'?' hubdot':''),title:s.title,'aria-label':s.title,onclick:()=>go(i)}))})}
+const CAT=s=>{const id=s.id;if(id==='intro'||/^p\d+$/.test(id)||id==='map')return['learn','شرح','#7fd0dc'];if(/^c\d+$/.test(id))return['prac','تمارين','#e9c24d'];if(id==='test')return['test','اختبار','#ff8a76'];if(id==='hub')return['more','المزيد','#c7a6ff'];return['end','الختام','#9be3b5']};
+function drawDots(){const d=$('#dots');d.innerHTML='';const cur=steps[S.cur]||steps[0];let last=null,row=null;steps.forEach((s,i)=>{if(s.ph==='more'||s.ph==='play')return;const on=s.id===cur.id||(s.id==='hub'&&(cur.ph==='more'||cur.ph==='play'));const c=CAT(s);if(!last||last!==c[0]){const g=E('div',{class:'dg',style:'--dc:'+c[2]}),r=E('div',{class:'drow'});g.append(r,E('small',{},c[1]));d.append(g);row=r;last=c[0]}
+ row.parentNode.style.setProperty('--n',row.children.length+1);row.append(E('button',{class:'dot'+(S.done[s.id]?' done':'')+(on?' cur':''),title:s.title,'aria-label':s.title,onclick:()=>go(i)}))})}
 function unlock(){$('#next').disabled=S.cur>=steps.length-1}
 function go(i){clearInterval(window._tm);S.cur=i;S.curId=steps[i].id;save();const m=$('#main');m.innerHTML='';window.scrollTo(0,0);const s=steps[i];s.render(m,stepResult(s.id));drawDots();$('#prev').disabled=false;$('#prev').textContent=i===0?'↩ صفحة الوحدة':'→ السابق';const last=(s.ph==='more'||s.ph==='play')&&!(steps[i+1]&&steps[i+1].ph===s.ph);$('#next').textContent=i===steps.length-1?'انتهى':last?'العودة للقائمة':'التالي';unlock()}
 $('#prev').onclick=()=>S.cur>0?go(prevIdx(S.cur)):(location.href='index.html');

@@ -44,6 +44,16 @@ body{padding-bottom:40px}
 .go{position:absolute;top:-22px;background:var(--card);color:var(--teal);border:2px solid var(--gold);border-radius:12px;padding:0 10px;font-weight:700;font-size:.85rem}
 .go::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--gold);border-bottom:0}
 .nd.tst .c{font-size:1.8rem}
+.nd.dp .ring{border:3px dashed #2f98a3;background:none}
+.dpb{position:absolute;top:-4px;inset-inline-start:22px;font-size:1.2rem;z-index:2}
+.grp{width:100%;border:2px dashed var(--gold);border-radius:22px;padding:6px 6px 10px;margin:6px 0;background:var(--soft)}
+.grp .gt{text-align:center;font-weight:700;color:var(--teal);margin-bottom:4px}
+@media (prefers-color-scheme:dark){.grp .gt{color:#7fd0dc}}
+.grow{display:flex;justify-content:space-around;gap:4px}
+.grow .nd{width:48%}
+.lb .ch{display:block;color:var(--gold);font-weight:700;font-size:.78rem}
+.dnote{background:var(--soft);border:2px dashed #2f98a3;border-radius:14px;padding:8px 12px;font:inherit;font-size:.9rem;color:var(--ink);margin-top:8px}
+.dnote u{color:var(--teal);font-weight:700}
 .extra{text-align:center;margin:18px 0}
 .extra a{color:var(--teal);font-weight:600}
 @media (prefers-color-scheme:dark){.extra a{color:#7fd0dc}}
@@ -70,30 +80,40 @@ const U=[
 ['u4','الوحدة ٤','الجملة الاسمية',['المبتدأ والخبر إعرابًا','أنواع الخبر: مفرد وجملة وشبه جملة','تقديم الخبر وتعدّده','كان وأخواتها','إنَّ وأخواتها','كاد وأخواتها وما العاملة|متوسط فما فوق','لا النافية للجنس|متقدم']],
 ['u5','الوحدة ٥ (أ)','الفعل وإعرابه',['بناء الماضي والأمر','المضارع: رفعه ونصبه وجزمه','الأفعال الخمسة','الفعل المعتل وعلاماته المقدّرة|متقدم']],
 ['u5b','الوحدة ٥ (ب)','الفاعل والمفعول به',['الفاعل','تأنيث الفعل وتذكيره','الفعل اللازم والمتعدي','المفعول به','تقديم الفاعل وتقديم المفعول به|متوسط فما فوق','المبني للمجهول ونائب الفاعل|متوسط فما فوق','الفعل المتعدي لمفعولين|متوسط فما فوق']]];
+const DEEP={u3:[6,7,8],u4:[6,7],u5:[3,4],u5b:[2,3,6,7]};
+const isDeepTr=()=>{try{return localStorage.getItem('shemy_track_v1')==='deep'}catch(e){return false}};
 const get=k=>{try{return JSON.parse(localStorage.getItem('shemy_'+k+'_v1')||'null')}catch(e){return null}};
 const TRK='shemy_track_v1';
 const drawTrk=()=>{let cur=null;try{cur=localStorage.getItem(TRK)}catch(e){}const tc=document.getElementById('tc');tc.innerHTML='';
- [['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق.']].forEach(([v,t,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(cur===v?' on':'');b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';b.onclick=()=>{try{localStorage.setItem(TRK,v)}catch(e){}drawTrk()};tc.append(b)});
+ [['base','🌱 مسار الأساس','شرح مبسّط وأنشطة كافية لتتقن الفكرة.'],['deep','🌳 مسار الإتقان','الأساس نفسه مع تفاصيل وأنشطة أعمق.']].forEach(([v,t,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(cur===v?' on':'');b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';b.onclick=()=>{try{localStorage.setItem(TRK,v)}catch(e){}location.reload()};tc.append(b)});
  document.getElementById('now').textContent=cur?('مسارك الحالي: '+(cur==='deep'?'الإتقان':'الأساس')+'. (اختيار مؤقت في هذا المتصفح حتى نضيف تسجيل الدخول.)'):'لم تختر بعد؛ سنبدأ بمسار الأساس حتى تختار.'};
 drawTrk();
 const DX=[0,46,70,46,0,-46,-70,-46];
 const host=document.getElementById('units'),menu=document.getElementById('ulist');
 let curUnit=null;const dets=[];
 U.forEach(([id,num,name,ls],ui)=>{
+ const deepTr=isDeepTr(),dl=DEEP[id]||[];
+ const vis=ls.map((t,i)=>i).filter(i=>deepTr||!dl.includes(i+1));
  const st=ls.map((_,i)=>{const s=get(id+'l'+(i+1));return {m:s&&s.mast?s.mast:0,d:s?Object.keys(s.done||{}).length:0}});
- const ok=st.filter(x=>x.m>=70).length,ts=get(id+'test'),tm=ts&&ts.mast?ts.mast:0,tok=tm>=70;
- const first=st.findIndex(x=>x.m<70);
+ const ok=vis.filter(i=>st[i].m>=70).length,ts=get(id+'test'),tm=ts&&ts.mast?ts.mast:0,tok=tm>=70;
+ const first=vis.find(i=>st[i].m<70);const fin=first===undefined;
  const d=document.createElement('details');d.className='unit';d.id='d_'+id;
- d.innerHTML='<summary><div class="t"><small>'+num+'</small><h2>'+name+'</h2><small>'+AR(ok)+' من '+AR(ls.length)+' دروس متقنة</small></div><a class="bk" href="'+id+'/" title="صفحة الوحدة: الأهداف والقوالب">📒</a></summary>';
- const p=document.createElement('div');p.className='path';
- ls.forEach((t,i)=>{const [ti,bd]=t.split('|');const s=st[i];const cls=s.m>=70?'ok':(i===first?'cur':(s.d?'st':''));
-  const a=document.createElement('a');a.className='nd '+cls;a.href=id+'/l'+(i+1)+'.html';a.style.setProperty('--dx',DX[i%8]+'px');
-  a.innerHTML=(cls==='cur'?'<span class="go">ابدأ</span>':'')+'<div class="ring" style="--p:'+s.m+'"><div class="c">'+(s.m>=70?'★':AR(i+1))+'</div></div><div class="lb">'+ti+(bd?'<small>'+bd+'</small>':'')+'</div>';p.append(a)});
- const a=document.createElement('a');a.className='nd tst '+(tok?'ok':(first<0?'cur':''));a.href=id+'/test.html';a.style.setProperty('--dx',DX[ls.length%8]+'px');
- a.innerHTML=(first<0&&!tok?'<span class="go">اختبر نفسك</span>':'')+'<div class="ring" style="--p:'+tm+'"><div class="c">🏆</div></div><div class="lb">اختبار الوحدة</div>';p.append(a);
+ d.innerHTML='<summary><div class="t"><small>'+num+'</small><h2>'+name+'</h2><small>'+AR(ok)+' من '+AR(vis.length)+' دروس متقنة'+(deepTr&&dl.length?' · فيها '+AR(dl.length)+' للإتقان 🌳':'')+'</small></div><a class="bk" href="'+id+'/" title="صفحة الوحدة: الأهداف والقوالب">📒</a></summary>';
+ const p=document.createElement('div');p.className='path';let k=0,dn=0;
+ const node=i=>{const [ti,bd]=ls[i].split('|');const dnn=++dn;const s=st[i];const dp=dl.includes(i+1);const cls=s.m>=70?'ok':(i===first?'cur':(s.d?'st':''));
+  const a=document.createElement('a');a.className='nd '+cls+(dp?' dp':'');a.href=id+'/l'+(i+1)+'.html';a.style.setProperty('--dx',DX[k++%8]+'px');
+  a.innerHTML=(cls==='cur'?'<span class="go">ابدأ</span>':'')+(dp?'<span class="dpb">🌳</span>':'')+'<div class="ring" style="--p:'+s.m+'"><div class="c">'+(s.m>=70?'★':AR(dnn))+'</div></div><div class="lb">'+ti+(bd?'<small>'+bd+'</small>':'')+'</div>';return a};
+ const CH={u3:{2:['علامات الإعراب','الفصل الأول: الأصلية'],5:['','الفصل الثاني: الفرعية']}};
+ vis.forEach(i=>{
+  if(id==='u3'&&i===1){const g=document.createElement('div');g.className='grp';g.innerHTML='<div class="gt">علامات الإعراب</div>';const r=document.createElement('div');r.className='grow';
+   [1,4].forEach((j,n)=>{const nd=node(j);nd.style.transform='none';nd.querySelector('.lb').insertAdjacentHTML('afterbegin','<small class="ch">'+(n?'الفصل الثاني: الفرعية':'الفصل الأول: الأصلية')+'</small>');r.append(nd)});g.append(r);p.append(g);return}
+  if(id==='u3'&&i===4)return;p.append(node(i))});
+ const a=document.createElement('a');a.className='nd tst '+(tok?'ok':(fin?'cur':''));a.href=id+'/test.html';a.style.setProperty('--dx',DX[k%8]+'px');
+ a.innerHTML=(fin&&!tok?'<span class="go">اختبر نفسك</span>':'')+'<div class="ring" style="--p:'+tm+'"><div class="c">🏆</div></div><div class="lb">اختبار الوحدة</div>';p.append(a);
+ if(!deepTr&&dl.length){const h=document.createElement('button');h.type='button';h.className='dnote';h.innerHTML='🌳 في هذه الوحدة '+AR(dl.length)+' دروس إضافية في مسار الإتقان. <u>اعرضها</u>';h.onclick=()=>{try{localStorage.setItem(TRK,'deep')}catch(e){}location.reload()};p.append(h)}
  d.append(p);host.append(d);dets.push(d);
- if(curUnit===null&&(first>=0||!tok))curUnit=ui;
- const b=document.createElement('button');b.type='button';b.className='ui';b.innerHTML='<b>'+num+': '+name+'</b><small>'+AR(ok)+'/'+AR(ls.length)+'</small>';
+ if(curUnit===null&&(!fin||!tok))curUnit=ui;
+ const b=document.createElement('button');b.type='button';b.className='ui';b.innerHTML='<b>'+num+': '+name+'</b><small>'+AR(ok)+'/'+AR(vis.length)+'</small>';
  b.onclick=()=>{openU(ui);togg(false);d.scrollIntoView({behavior:'smooth',block:'start'})};menu.append(b);
  d.addEventListener('toggle',()=>{if(d.open)dets.forEach(o=>{if(o!==d)o.open=false});lab()});
 });
